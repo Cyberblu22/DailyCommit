@@ -37,6 +37,26 @@ function historyText(h) {
   return h.slice(-3).map((r) => `Learner: ${str(r.question, 3000)}\nTeam answer (Ada): ${str(r.answer, 4000)}`).join("\n\n");
 }
 
+// Used only if Ada's routing reply can't be read: pick coaches by keywords, else a general trio.
+function fallbackTeam(question, names) {
+  const q = question.toLowerCase();
+  const rules = [
+    [/bug|debug|error|trace|crash|fix/, "debugging-coach"],
+    [/review|pr\b|pull request|feedback on my code/, "code-review-mentor"],
+    [/test|qa|edge case|pytest/, "qa-test-engineer"],
+    [/build|implement|refactor|function|feature/, "software-engineer-mentor"],
+    [/\bai\b|prompt|generated|copilot|chatgpt|llm/, "ai-code-auditor"],
+    [/design|architect|scal|system/, "systems-design-architect"],
+    [/secur|auth|password|inject|secret/, "security-reviewer"],
+    [/interview|job|resume|career|offer/, "career-coach"],
+    [/nltk|vader|token/, "nltk-expert"],
+    [/spacy|entity|parse/, "spacy-expert"],
+  ];
+  const picked = [...new Set(rules.filter(([re]) => re.test(q)).map(([, n]) => n))].filter((n) => names.includes(n));
+  const team = (picked.length ? picked : ["software-engineer-mentor", "debugging-coach", "qa-test-engineer"].filter((n) => names.includes(n))).slice(0, 3);
+  return (team.length ? team : names.slice(0, 2)).map((agent) => ({ agent, brief: "" }));
+}
+
 const routes = {
   async hint(body) {
     const ch = resolveChallenge(body);
@@ -92,19 +112,41 @@ const routes = {
     const pool = Array.isArray(body.pool) && body.pool.length ? body.pool.filter((n) => ROUTABLE.includes(n)) : ROUTABLE;
     const { ctx } = optionalContext(body);
     // Routing is a short planning step: run Ada on the fast tier so the team starts quickly.
+    // A JSON schema makes the reply valid JSON; the fallback below means a question never dead-ends.
+    const names = pool.length ? pool : ROUTABLE;
     const result = await completeText({
-      agent: "orchestrator", tier: "sonnet", maxTokens: 700,
-      extraSystem: [ctx, routeTask(pool.length ? pool : ROUTABLE)].filter(Boolean).join("\n\n"),
+      agent: "orchestrator", tier: "sonnet", maxTokens: 1500,
+      extraSystem: [ctx, routeTask(names)].filter(Boolean).join("\n\n"),
       messages: [{ role: "user", content: question }],
+      format: {
+        type: "object",
+        properties: {
+          plan: { type: "string" },
+          coaches: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: { agent: { type: "string", enum: names }, brief: { type: "string" } },
+              required: ["agent", "brief"],
+              additionalProperties: false,
+            },
+          },
+        },
+        required: ["plan", "coaches"],
+        additionalProperties: false,
+      },
     });
     if (result.error) return json(502, { error: result.error });
-    const plan = extractJson(result.text);
+    let plan = extractJson(result.text) || {};
     const seen = new Set();
-    const coaches = (plan?.coaches || [])
-      .filter((c) => c && ROUTABLE.includes(c.agent) && !seen.has(c.agent) && seen.add(c.agent))
+    let coaches = (plan.coaches || [])
+      .filter((c) => c && names.includes(c.agent) && !seen.has(c.agent) && seen.add(c.agent))
       .slice(0, 4)
       .map((c) => ({ agent: c.agent, brief: str(c.brief, 2000) }));
-    if (!coaches.length) return json(502, { error: "Ada couldn't pick a team for that. Try rephrasing, or pick coaches yourself." });
+    if (!coaches.length) {
+      coaches = fallbackTeam(question, names);
+      plan = { plan: `Ada brought in ${coaches.map((c) => AGENTS[c.agent].persona).join(", ")} for this.` };
+    }
     return json(200, { plan: str(plan.plan, 600), coaches });
   },
 

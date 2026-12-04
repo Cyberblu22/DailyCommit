@@ -102,7 +102,7 @@ async function openStream(params, signal) {
   let res = await send(params);
   if (res.status === 400 && params.output_config) {
     const body = await res.json().catch(() => ({}));
-    if (/output_config|effort/i.test(body?.error?.message || "")) {
+    if (/output_config|effort|format|schema/i.test(body?.error?.message || "")) {
       const { output_config, ...rest } = params;
       res = await send(rest);
     } else {
@@ -177,18 +177,23 @@ export function streamClaude({ agent, tier, extraSystem = "", messages, maxToken
 }
 
 // Non-streaming helper for short JSON answers (routing). Collects the streamed text.
-export async function completeText({ agent, tier, extraSystem = "", messages, maxTokens = 600 }) {
+// `format` is an optional JSON schema: the API then guarantees the reply parses as JSON
+// (structured outputs, output_config.format). If the API rejects it, openStream retries without.
+export async function completeText({ agent, tier, extraSystem = "", messages, maxTokens = 600, format }) {
   const m = modelFor(tier || AGENTS[agent]?.model || "sonnet");
+  const output_config = { effort: m.effort };
+  if (format) output_config.format = { type: "json_schema", schema: format };
   const { res, error } = await openStream({
-    model: m.id, max_tokens: maxTokens, system: systemFor(agent, extraSystem), messages, output_config: { effort: m.effort },
+    model: m.id, max_tokens: maxTokens, system: systemFor(agent, extraSystem), messages, output_config,
   });
   if (error) return { error };
-  let text = "";
+  let text = "", stopReason = "";
   for await (const ev of sseEvents(res.body)) {
     if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") text += ev.delta.text;
+    if (ev.type === "message_delta" && ev.delta?.stop_reason) stopReason = ev.delta.stop_reason;
     if (ev.type === "error") return { error: friendlyError(500, { error: ev.error }) };
   }
-  return { text };
+  return { text, stopReason };
 }
 
 // Pull the first JSON object out of model text (handles ```json fences).

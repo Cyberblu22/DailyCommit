@@ -19,6 +19,8 @@ function answerFor(body) {
   const sys = body.system.map((b) => b.text).join("\n");
   const sig = (sys.match(/sign every answer `([^`]+)`/i) || [])[1] || "— Coach";
   if (sys.includes("routing step for the Team Room")) {
+    const q = JSON.stringify(body.messages);
+    if (q.includes("MOCK_PROSE")) return "Sure! I'd bring in a few coaches for this one.";
     return JSON.stringify({ plan: "Bringing in Quinn for test design and Marcus for implementation habits.", coaches: [
       { agent: "qa-test-engineer", brief: "Explain which edge cases the learner keeps missing and a habit to catch them." },
       { agent: "software-engineer-mentor", brief: "Suggest a pre-coding checklist for edge cases." },

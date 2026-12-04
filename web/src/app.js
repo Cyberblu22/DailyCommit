@@ -671,7 +671,17 @@ function teamRoom() {
       if (round.answers.length > 1) {
         const synth = h("div", { class: "synth" }, h("div", { class: "who row small muted", style: "margin-bottom:6px" }, avatar(agentByName("orchestrator")), "Ada, Head Coach: combining the team's answers"));
         const sb = h("div"); synth.append(sb); el.append(synth);
-        round.synthesis = await streamInto(sb, "synthesize", { question, answers: round.answers, history, ...ctx });
+        const runSynth = async () => {
+          try {
+            round.synthesis = await streamInto(sb, "synthesize", { question, answers: round.answers, history, ...ctx });
+            save();
+          } catch {
+            // Keep the coaches' answers; let the learner retry just Ada's summary.
+            const retry = h("button", { class: "btn", type: "button", onclick: () => { retry.remove(); runSynth(); } }, "Try Ada's summary again");
+            synth.append(retry);
+          }
+        };
+        await runSynth();
       } else {
         round.synthesis = round.answers[0].text;
       }

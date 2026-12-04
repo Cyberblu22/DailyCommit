@@ -93,6 +93,14 @@ await test("route: Ada picks a team as JSON", async () => {
   assert.equal(r.status, 200); assert.ok(j.plan); assert.deepEqual(j.coaches.map((c) => c.agent), ["qa-test-engineer", "software-engineer-mentor"]);
   assert.equal(calls.at(-1).model, "claude-sonnet-5-5", "routing should use the fast tier");
 });
+await test("route: asks for a JSON schema and falls back to a team if the reply isn't JSON", async () => {
+  const r = await post("route", { question: "MOCK_PROSE I freeze when debugging in interviews" });
+  const j = await r.json();
+  assert.equal(r.status, 200);
+  assert.ok(calls.at(-1).output_config?.format?.type === "json_schema", "routing should request structured output");
+  assert.deepEqual(j.coaches.map((c) => c.agent), ["debugging-coach", "career-coach"]);
+  assert.match(j.plan, /Dex/);
+});
 await test("expert + synthesize: the Team Room flow", async () => {
   const a = await ndjson(await post("expert", { agent: "qa-test-engineer", question: "edge cases?", brief: "b", teamNames: "Quinn, Marcus" }));
   const b = await ndjson(await post("expert", { agent: "software-engineer-mentor", question: "edge cases?", teamNames: "Quinn, Marcus" }));
