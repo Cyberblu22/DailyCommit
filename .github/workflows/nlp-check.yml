@@ -28,7 +28,7 @@ jobs:
             node web/scripts/test.mjs &&
             python web/scripts/fetch_pyodide.py &&
             node web/scripts/test-pyodide.mjs
-          } 2>&1 | tee ci.log
+          } 2>&1 | cut -c1-2000 | tee ci.log
       - name: Publish results to the ci-results branch
         if: always()
         run: |

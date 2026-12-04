@@ -7,6 +7,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+process.on("uncaughtException", (e) => { console.error("PYODIDE TEST ERROR:", String(e?.message || e).slice(0, 3000)); console.error(String(e?.stack || "").split("\n").filter((l) => l.length < 400).slice(0, 25).join("\n")); process.exit(1); });
+process.on("unhandledRejection", (e) => { console.error("PYODIDE TEST REJECTION:", String(e?.message || e).slice(0, 3000)); console.error(String(e?.stack || "").split("\n").filter((l) => l.length < 400).slice(0, 25).join("\n")); process.exit(1); });
+
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../dist");
 const { readManifest, setupNltk } = await import(pathToFileURL(path.join(DIST, "pyodide-setup.mjs")).href);
 const getBytes = async (rel) => new Uint8Array(await readFile(path.join(DIST, rel)));
