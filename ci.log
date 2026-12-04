@@ -1,0 +1,57 @@
+== commit dbb7724ece9c878e95a174e7cced06784f295b35
+pip ok
+[nlp] corpus: 30 challenges, 12 docs, 22 knowledge notes, 45 labelled comments
+[nlp] NLTK 3.10.4: vocabulary 1875, tone accuracy default 0.622 → adapted 0.844
+[nlp] spaCy 3.8.18 + core_web_sm 3.8.0: 20 tool tags, 56 tasks, 131 concepts
+[nlp] wrote web/generated/nlp-public.json, nlp-private.json, reports/nlp-evaluation.md in 5.3s
+build
+DailyCommit build: 18 agents, 30 challenges
+  dist/data/team.json (21 KB)
+  dist/data/challenges.json (23 KB)
+  dist/data/nlp.json (NLTK 3.10.4, spaCy 3.8.18)
+  netlify/lib/generated/server-data.mjs (328 KB)
+  ok  team has 18 agents (including NLTK and spaCy experts) with personas and models
+  ok  public data contains no system prompts
+  ok  public challenges contain no answer keys
+  ok  tracks rotate debug → review → qa → build → audit
+api (mocked Claude)
+  ok  health reports config
+  ok  hint streams from the track coach and includes the hidden key in the system prompt only
+  ok  grade streams a SCORE line from Sol on the opus tier
+  ok  grade rejects an empty attempt
+  ok  walkthrough unlocks teaching mode
+  ok  chat with one coach, with today's challenge context
+  ok  chat rejects unknown agents and bad messages
+  ok  route: Ada picks a team as JSON
+  ok  route: asks for a JSON schema and falls back to a team if the reply isn't JSON
+  ok  expert + synthesize: the Team Room flow
+  ok  custom coach chat is framed with team rules
+  ok  generate: Rook returns a parseable challenge
+  ok  bonus challenge (key sent by the browser) works for hints
+  ok  build-agent: Forge returns a coach design
+  ok  progress: Tally on the haiku tier
+  ok  password gate
+  ok  missing API key gives a clear error
+  ok  API errors stream back as friendly messages
+  ok  unknown route is a 404
+markdown renderer
+  ok  escapes HTML and scripts
+  ok  renders code fences, lists and tables
+
+25 passed
+[pyodide]   manifest.json    0.00 MB
+[pyodide]   v314.0.8/pyodide.mjs    0.02 MB
+[pyodide]   v314.0.8/pyodide.asm.mjs    1.25 MB
+[pyodide]   v314.0.8/python_stdlib.zip    2.55 MB
+[pyodide]   v314.0.8/pyodide-lock.json    0.12 MB
+[pyodide]   v314.0.8/pyodide.asm.wasm    9.60 MB
+[pyodide]   v314.0.8/wheels/nltk-3.10.4-py3-none-any.whl    1.72 MB
+[pyodide] 7 files, 15.25 MB in 0.4s
+pyodide ready in 4405 ms { python: '3.14.2', nltk: '3.10.4', pyodide: '314.0.8' }
+review-harsh tones: harsh(-0.477), harsh(-0.19), neutral(0)
+debug-hedgy hedges: {
+  count: 6,
+  terms: [ 'i guess', 'i think', 'maybe', 'might', 'not sure', 'probably' ]
+}
+parity: 5/5 samples identical in browser and build
+PYODIDE OK

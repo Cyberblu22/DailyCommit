@@ -1,0 +1,255 @@
+{
+ "challenges": {
+  "01-debug-the-cart-that-remembers": {
+   "concepts": [
+    "regression test",
+    "mutable default argument"
+   ]
+  },
+  "02-review-user-search-endpoint": {
+   "concepts": [
+    "code review severity",
+    "sql injection",
+    "parameterised query",
+    "authentication",
+    "authorization",
+    "pagination",
+    "input validation"
+   ]
+  },
+  "03-qa-password-rules": {
+   "concepts": [
+    "boundary value analysis"
+   ]
+  },
+  "04-build-top-k-words": {
+   "concepts": [
+    "data structure choice",
+    "edge case",
+    "time complexity",
+    "sorting and tie-breaks",
+    "collections"
+   ]
+  },
+  "05-audit-just-read-the-csv": {
+   "concepts": [
+    "hallucinated api",
+    "time complexity",
+    "swallowed exception",
+    "decimal money",
+    "prompt writing",
+    "data structure choice",
+    "PyPI",
+    "pytest"
+   ]
+  },
+  "06-debug-moving-average-misses-the-end": {
+   "concepts": [
+    "off-by-one",
+    "regression test",
+    "edge case"
+   ]
+  },
+  "07-review-invoice-totals": {
+   "concepts": [
+    "code review severity",
+    "swallowed exception",
+    "decimal money",
+    "input validation"
+   ]
+  },
+  "08-qa-do-these-bookings-overlap": {
+   "concepts": [
+    "time zones",
+    "boundary value analysis"
+   ]
+  },
+  "09-build-merge-meeting-times": {
+   "concepts": [
+    "edge case",
+    "time complexity"
+   ]
+  },
+  "10-audit-the-robust-retry-wrapper": {
+   "concepts": [
+    "tls verification",
+    "timeouts and retries",
+    "prompt writing",
+    "idempotency",
+    "swallowed exception",
+    "Python",
+    "pytest"
+   ]
+  },
+  "11-debug-every-button-says-4": {
+   "concepts": [
+    "late binding closure"
+   ]
+  },
+  "12-review-delete-a-saved-location": {
+   "concepts": [
+    "code review severity",
+    "authorization",
+    "authentication",
+    "hallucinated api",
+    "sql injection",
+    "OWASP",
+    "SQLAlchemy"
+   ]
+  },
+  "13-qa-pagination": {
+   "concepts": [
+    "pagination",
+    "boundary value analysis",
+    "off-by-one"
+   ]
+  },
+  "14-build-debounce-the-search-box": {
+   "concepts": [
+    "late binding closure",
+    "debounce",
+    "edge case",
+    "clock injection",
+    "node:test"
+   ]
+  },
+  "15-audit-dedupe-the-users": {
+   "concepts": [
+    "hallucinated api",
+    "sorting and tie-breaks",
+    "invented requirements",
+    "prompt writing",
+    "JavaScript",
+    "MDN",
+    "node:test"
+   ]
+  },
+  "16-debug-the-total-is-a-promise": {
+   "concepts": [
+    "async await"
+   ]
+  },
+  "17-review-the-slow-orders-page": {
+   "concepts": [
+    "code review severity",
+    "n+1 query",
+    "pagination",
+    "parameterised query"
+   ]
+  },
+  "18-qa-leap-years": {
+   "concepts": [
+    "equivalence partitioning",
+    "boundary value analysis"
+   ]
+  },
+  "19-build-parse-a-log-line": {
+   "concepts": [
+    "regex parsing",
+    "time zones",
+    "edge case"
+   ]
+  },
+  "20-audit-tests-that-can-t-fail": {
+   "concepts": [
+    "test that can't fail",
+    "decimal money",
+    "prompt writing",
+    "edge case",
+    "pytest"
+   ]
+  },
+  "21-debug-due-today": {
+   "concepts": [
+    "time zones",
+    "clock injection",
+    "boundary value analysis",
+    "Python"
+   ]
+  },
+  "22-review-counting-page-views": {
+   "concepts": [
+    "code review severity",
+    "race condition",
+    "data structure choice",
+    "threading",
+    "collections"
+   ]
+  },
+  "23-qa-rate-limiter": {
+   "concepts": [
+    "clock injection",
+    "boundary value analysis",
+    "rate limiting"
+   ]
+  },
+  "24-build-a-tiny-lru-cache": {
+   "concepts": [
+    "lru cache",
+    "time complexity",
+    "data structure choice",
+    "edge case",
+    "collections"
+   ]
+  },
+  "25-audit-convert-the-upload": {
+   "concepts": [
+    "code review severity",
+    "command injection",
+    "path traversal",
+    "input validation",
+    "rate limiting",
+    "prompt writing",
+    "test that can't fail",
+    "timeouts and retries",
+    "url shortener design",
+    "pytest"
+   ]
+  },
+  "26-debug-rust-last-item-of-an-empty-list": {
+   "concepts": [
+    "integer underflow",
+    "option type"
+   ]
+  },
+  "27-review-config-and-logging": {
+   "concepts": [
+    "code review severity",
+    "secrets management",
+    "logging hygiene",
+    "idempotency",
+    "timeouts and retries",
+    "test that can't fail"
+   ]
+  },
+  "28-qa-split-the-bill": {
+   "concepts": [
+    "boundary value analysis",
+    "sorting and tie-breaks",
+    "property-based testing",
+    "Hypothesis"
+   ]
+  },
+  "29-build-design-a-class-url-shortener": {
+   "concepts": [
+    "url shortener design",
+    "secrets management",
+    "timeouts and retries",
+    "caching",
+    "input validation",
+    "JavaScript",
+    "Postgres"
+   ]
+  },
+  "30-audit-clean-the-user-data": {
+   "concepts": [
+    "prompt writing",
+    "invented requirements",
+    "hallucinated api",
+    "Polars",
+    "logging",
+    "pytest"
+   ]
+  }
+ }
+}

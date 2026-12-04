@@ -1,0 +1,1750 @@
+{
+ "available": true,
+ "built_at": "2026-12-04T21:40:21+00:00",
+ "versions": {
+  "python": "3.12.16",
+  "nltk": "3.10.4",
+  "spacy": "3.8.18",
+  "model": "en_core_web_sm-3.8.0"
+ },
+ "challenges": {
+  "01-debug-the-cart-that-remembers": {
+   "tools": [],
+   "tasks": [
+    "find → root cause"
+   ],
+   "aspects": [
+    "item",
+    "cart",
+    "different customer",
+    "second 's cart",
+    "root cause",
+    "complete answer name"
+   ],
+   "named": [],
+   "prompt_words": 38
+  },
+  "02-review-user-search-endpoint": {
+   "tools": [
+    "sqlite3",
+    "Flask"
+   ],
+   "tasks": [],
+   "aspects": [
+    "user search endpoint review",
+    "request",
+    "senior engineer",
+    "team",
+    "review comment",
+    "severity label"
+   ],
+   "named": [
+    "Review"
+   ],
+   "prompt_words": 33
+  },
+  "03-qa-password-rules": {
+   "tools": [],
+   "tasks": [
+    "give → input",
+    "give → result"
+   ],
+   "aspects": [
+    "spec",
+    "password rule",
+    "test case",
+    "group",
+    "technique",
+    "valid partition"
+   ],
+   "named": [
+    "Password rules Design"
+   ],
+   "prompt_words": 41
+  },
+  "04-build-top-k-words": {
+   "tools": [],
+   "tasks": [
+    "include → code"
+   ],
+   "aspects": [
+    "top k word",
+    "most common word",
+    "count",
+    "tie",
+    "word",
+    "letter"
+   ],
+   "named": [],
+   "prompt_words": 44
+  },
+  "05-audit-just-read-the-csv": {
+   "tools": [
+    "Python",
+    "collections"
+   ],
+   "tasks": [
+    "list → problem",
+    "rewrite → prompt",
+    "write → python",
+    "give → total sale"
+   ],
+   "aspects": [
+    "prompt",
+    "csv",
+    "ai assistant",
+    "problem",
+    "severity",
+    "model"
+   ],
+   "named": [
+    "CSV"
+   ],
+   "prompt_words": 71
+  },
+  "06-debug-moving-average-misses-the-end": {
+   "tools": [],
+   "tasks": [
+    "find → root cause",
+    "describe → fix",
+    "give → regression test"
+   ],
+   "aspects": [
+    "move average miss",
+    "end",
+    "sensor dashboard",
+    "average",
+    "most recent window",
+    "root cause"
+   ],
+   "named": [],
+   "prompt_words": 28
+  },
+  "07-review-invoice-totals": {
+   "tools": [],
+   "tasks": [
+    "write → comment"
+   ],
+   "aspects": [
+    "invoice",
+    "review",
+    "pull request",
+    "severity label comment",
+    "verdict"
+   ],
+   "named": [],
+   "prompt_words": 13
+  },
+  "08-qa-do-these-bookings-overlap": {
+   "tools": [
+    "datetime"
+   ],
+   "tasks": [
+    "give → input"
+   ],
+   "aspects": [
+    "booking",
+    "design test case",
+    "function",
+    "bug",
+    "group",
+    "technique"
+   ],
+   "named": [],
+   "prompt_words": 31
+  },
+  "09-build-merge-meeting-times": {
+   "tools": [],
+   "tasks": [
+    "merge → overlapping interval",
+    "include → edge case",
+    "include → complexity",
+    "include → test"
+   ],
+   "aspects": [
+    "merge meeting time",
+    "merge_intervals(intervals",
+    "list",
+    "pair",
+    "overlapping or touching interval",
+    "edge case"
+   ],
+   "named": [],
+   "prompt_words": 29
+  },
+  "10-audit-the-robust-retry-wrapper": {
+   "tools": [
+    "requests"
+   ],
+   "tasks": [
+    "rank → problem",
+    "flag → anything",
+    "rewrite → prompt"
+   ],
+   "aspects": [
+    "robust retry wrapper audit",
+    "'s answer",
+    "problem",
+    "model cause issue",
+    "doc",
+    "prompt"
+   ],
+   "named": [
+    "API"
+   ],
+   "prompt_words": 31
+  },
+  "11-debug-every-button-says-4": {
+   "tools": [],
+   "tasks": [
+    "find → root cause",
+    "describe → fix",
+    "give → test"
+   ],
+   "aspects": [
+    "button",
+    "small gui",
+    "handler",
+    "own number",
+    "handler print",
+    "root cause"
+   ],
+   "named": [],
+   "prompt_words": 31
+  },
+  "12-review-delete-a-saved-location": {
+   "tools": [
+    "FastAPI"
+   ],
+   "tasks": [],
+   "aspects": [
+    "delete",
+    "save location",
+    "review",
+    "fastapi change",
+    "severity label comment",
+    "verdict"
+   ],
+   "named": [
+    "Delete"
+   ],
+   "prompt_words": 12
+  },
+  "13-qa-pagination": {
+   "tools": [],
+   "tasks": [
+    "give → input"
+   ],
+   "aspects": [
+    "pagination design test case",
+    "spec",
+    "group",
+    "technique",
+    "input",
+    "output"
+   ],
+   "named": [],
+   "prompt_words": 20
+  },
+  "14-build-debounce-the-search-box": {
+   "tools": [
+    "JavaScript",
+    "Node"
+   ],
+   "tasks": [
+    "explain → approach"
+   ],
+   "aspects": [
+    "debounce",
+    "search box",
+    "debounce(fn",
+    "javascript",
+    "return function delay",
+    "waitms"
+   ],
+   "named": [],
+   "prompt_words": 46
+  },
+  "15-audit-dedupe-the-users": {
+   "tools": [],
+   "tasks": [
+    "rank → problem",
+    "rewrite → prompt"
+   ],
+   "aspects": [
+    "user",
+    "prompt",
+    "dedupe",
+    "ai generate code",
+    "problem",
+    "mark"
+   ],
+   "named": [],
+   "prompt_words": 37
+  },
+  "16-debug-the-total-is-a-promise": {
+   "tools": [],
+   "tasks": [
+    "find → root cause",
+    "describe → fix",
+    "describe → faster variant"
+   ],
+   "aspects": [
+    "total",
+    "promise checkout page",
+    "object promise]0",
+    "cart total",
+    "root cause",
+    "fix"
+   ],
+   "named": [],
+   "prompt_words": 32
+  },
+  "17-review-the-slow-orders-page": {
+   "tools": [],
+   "tasks": [],
+   "aspects": [
+    "slow order page",
+    "review",
+    "change",
+    "order report",
+    "severity label comment",
+    "verdict"
+   ],
+   "named": [],
+   "prompt_words": 15
+  },
+  "18-qa-leap-years": {
+   "tools": [],
+   "tasks": [
+    "catch → bug"
+   ],
+   "aspects": [
+    "implementation",
+    "test case",
+    "bug",
+    "input",
+    "expect result"
+   ],
+   "named": [
+    "Leap years Write"
+   ],
+   "prompt_words": 26
+  },
+  "19-build-parse-a-log-line": {
+   "tools": [
+    "datetime"
+   ],
+   "tasks": [
+    "parse → log line",
+    "include → edge case",
+    "include → test"
+   ],
+   "aspects": [
+    "log line",
+    "parse_log_line(line",
+    "logentry dataclass",
+    "valueerror",
+    "malformed line",
+    "edge case"
+   ],
+   "named": [
+    "LogEntry"
+   ],
+   "prompt_words": 24
+  },
+  "20-audit-tests-that-can-t-fail": {
+   "tools": [],
+   "tasks": [
+    "audit → test",
+    "rewrite → prompt",
+    "write → unit test"
+   ],
+   "aspects": [
+    "prompt",
+    "test",
+    "function",
+    "problem",
+    "unit test",
+    "discount function"
+   ],
+   "named": [],
+   "prompt_words": 44
+  },
+  "21-debug-due-today": {
+   "tools": [
+    "datetime"
+   ],
+   "tasks": [
+    "find → root cause",
+    "describe → fix",
+    "give → test"
+   ],
+   "aspects": [
+    "user",
+    "miami",
+    "utc-5",
+    "task",
+    "today",
+    "today list"
+   ],
+   "named": [],
+   "prompt_words": 42
+  },
+  "22-review-counting-page-views": {
+   "tools": [
+    "requests"
+   ],
+   "tasks": [],
+   "aspects": [
+    "change",
+    "service",
+    "many request",
+    "thread pool",
+    "severity label comment",
+    "verdict"
+   ],
+   "named": [
+    "Review"
+   ],
+   "prompt_words": 21
+  },
+  "23-qa-rate-limiter": {
+   "tools": [
+    "requests"
+   ],
+   "tasks": [],
+   "aspects": [
+    "rate limiter design test case",
+    "spec",
+    "time",
+    "test",
+    "group",
+    "technique"
+   ],
+   "named": [],
+   "prompt_words": 27
+  },
+  "24-build-a-tiny-lru-cache": {
+   "tools": [],
+   "tasks": [
+    "explain → structure choice",
+    "give → test"
+   ],
+   "aspects": [
+    "tiny lru cache",
+    "lrucache(capacity",
+    "get(key",
+    "value",
+    "none",
+    "key"
+   ],
+   "named": [],
+   "prompt_words": 45
+  },
+  "25-audit-convert-the-upload": {
+   "tools": [
+    "Flask",
+    "LibreOffice",
+    "subprocess"
+   ],
+   "tasks": [
+    "convert → upload",
+    "rank → issue",
+    "rewrite → prompt"
+   ],
+   "aspects": [
+    "doc",
+    "upload",
+    "audit",
+    "issue",
+    "security",
+    "prompt cause model cause flag"
+   ],
+   "named": [],
+   "prompt_words": 42
+  },
+  "26-debug-rust-last-item-of-an-empty-list": {
+   "tools": [
+    "Rust"
+   ],
+   "tasks": [
+    "find → root cause",
+    "fix → it",
+    "give → test"
+   ],
+   "aspects": [
+    "rust",
+    "last item",
+    "empty list",
+    "testing",
+    "production",
+    "attempt"
+   ],
+   "named": [],
+   "prompt_words": 31
+  },
+  "27-review-config-and-logging": {
+   "tools": [
+    "logging",
+    "requests"
+   ],
+   "tasks": [],
+   "aspects": [
+    "config",
+    "review",
+    "change",
+    "severity label comment",
+    "verdict"
+   ],
+   "named": [],
+   "prompt_words": 11
+  },
+  "28-qa-split-the-bill": {
+   "tools": [],
+   "tasks": [
+    "split → bill design test case",
+    "include → idea"
+   ],
+   "aspects": [
+    "bill design test case",
+    "spec",
+    "group",
+    "technique",
+    "input",
+    "output"
+   ],
+   "named": [],
+   "prompt_words": 24
+  },
+  "29-build-design-a-class-url-shortener": {
+   "tools": [],
+   "tasks": [
+    "describe → core operation",
+    "describe → data model"
+   ],
+   "aspects": [
+    "link",
+    "design",
+    "class url shortener design",
+    "url shortener",
+    "class",
+    "about student"
+   ],
+   "named": [
+    "Pseudocode"
+   ],
+   "prompt_words": 55
+  },
+  "30-audit-clean-the-user-data": {
+   "tools": [
+    "pandas"
+   ],
+   "tasks": [
+    "rewrite → prompt",
+    "clean → user",
+    "remove → null",
+    "remove → duplicate email"
+   ],
+   "aspects": [
+    "prompt",
+    "clean user datum audit",
+    "'s panda code",
+    "rank problem",
+    "prompt cause model cause flag api",
+    "doc"
+   ],
+   "named": [],
+   "prompt_words": 41
+  }
+ },
+ "corpus": {
+  "nltk": {
+   "n_tokens": 13139,
+   "n_content_words": 4807,
+   "vocabulary": 1875,
+   "top_words": [
+    [
+     "https",
+     66
+    ],
+    [
+     "test",
+     43
+    ],
+    [
+     "n't",
+     30
+    ],
+    [
+     "python",
+     29
+    ],
+    [
+     "build",
+     26
+    ],
+    [
+     "tests",
+     26
+    ],
+    [
+     "every",
+     22
+    ],
+    [
+     "time",
+     22
+    ],
+    [
+     "answer",
+     21
+    ],
+    [
+     "review",
+     21
+    ],
+    [
+     "challenge",
+     20
+    ],
+    [
+     "comments",
+     20
+    ],
+    [
+     "daily",
+     19
+    ],
+    [
+     "functions",
+     19
+    ],
+    [
+     "small",
+     19
+    ]
+   ],
+   "collocations": [
+    [
+     "cheat sheet",
+     10.646,
+     3
+    ],
+    [
+     "rate limiter",
+     10.646,
+     3
+    ],
+    [
+     "environment variables",
+     9.161,
+     5
+    ],
+    [
+     "next step",
+     9.061,
+     4
+    ],
+    [
+     "harsh precision",
+     8.816,
+     3
+    ],
+    [
+     "git bisect",
+     8.771,
+     11
+    ],
+    [
+     "bug families",
+     8.646,
+     3
+    ],
+    [
+     "mutable default",
+     8.646,
+     3
+    ],
+    [
+     "used tuning",
+     8.646,
+     3
+    ],
+    [
+     "sql injection",
+     8.383,
+     5
+    ],
+    [
+     "error handling",
+     8.324,
+     4
+    ],
+    [
+     "hint ladder",
+     8.324,
+     5
+    ],
+    [
+     "edge cases",
+     8.254,
+     8
+    ],
+    [
+     "usenix security",
+     8.231,
+     3
+    ],
+    [
+     "security weaknesses",
+     8.231,
+     5
+    ]
+   ]
+  },
+  "spacy": {
+   "tools": [
+    [
+     "Python",
+     13
+    ],
+    [
+     "Rust",
+     9
+    ],
+    [
+     "JavaScript",
+     8
+    ],
+    [
+     "pytest",
+     7
+    ],
+    [
+     "git bisect",
+     5
+    ],
+    [
+     "Node",
+     5
+    ],
+    [
+     "Netlify",
+     5
+    ],
+    [
+     "spaCy",
+     5
+    ],
+    [
+     "NLTK",
+     5
+    ],
+    [
+     "Hypothesis",
+     4
+    ],
+    [
+     "pdb",
+     4
+    ],
+    [
+     "logging",
+     4
+    ],
+    [
+     "Pyodide",
+     4
+    ],
+    [
+     "npm",
+     3
+    ],
+    [
+     "pandas",
+     3
+    ],
+    [
+     "Cargo",
+     3
+    ],
+    [
+     "VADER",
+     3
+    ],
+    [
+     "Claude",
+     3
+    ],
+    [
+     "Copilot",
+     2
+    ],
+    [
+     "PyPI",
+     2
+    ]
+   ],
+   "concepts": [
+    [
+     "boundary value analysis",
+     8
+    ],
+    [
+     "time complexity",
+     6
+    ],
+    [
+     "async await",
+     6
+    ],
+    [
+     "prompt writing",
+     5
+    ],
+    [
+     "edge case",
+     5
+    ],
+    [
+     "code review severity",
+     5
+    ],
+    [
+     "sql injection",
+     5
+    ],
+    [
+     "off-by-one",
+     5
+    ],
+    [
+     "secrets management",
+     5
+    ],
+    [
+     "data structure choice",
+     4
+    ],
+    [
+     "input validation",
+     4
+    ],
+    [
+     "regression test",
+     4
+    ],
+    [
+     "hallucinated api",
+     3
+    ],
+    [
+     "parameterised query",
+     3
+    ],
+    [
+     "invented requirements",
+     3
+    ],
+    [
+     "mutable default argument",
+     3
+    ],
+    [
+     "late binding closure",
+     3
+    ],
+    [
+     "swallowed exception",
+     3
+    ],
+    [
+     "time zones",
+     3
+    ],
+    [
+     "decimal money",
+     3
+    ],
+    [
+     "logging hygiene",
+     3
+    ],
+    [
+     "property-based testing",
+     3
+    ],
+    [
+     "caching",
+     3
+    ],
+    [
+     "timeouts and retries",
+     3
+    ],
+    [
+     "idempotency",
+     3
+    ],
+    [
+     "race condition",
+     3
+    ],
+    [
+     "rate limiting",
+     2
+    ],
+    [
+     "integer underflow",
+     2
+    ],
+    [
+     "sorting and tie-breaks",
+     2
+    ],
+    [
+     "equivalence partitioning",
+     2
+    ]
+   ],
+   "named_by_model": [
+    [
+     "API",
+     5
+    ],
+    [
+     "DailyCommit",
+     5
+    ],
+    [
+     "USENIX Security",
+     2
+    ],
+    [
+     "IndexError",
+     2
+    ],
+    [
+     "Consistency",
+     2
+    ],
+    [
+     "WebAssembly",
+     2
+    ],
+    [
+     "TypeError",
+     2
+    ],
+    [
+     "IDs",
+     2
+    ],
+    [
+     "HTML",
+     2
+    ],
+    [
+     "NLP",
+     2
+    ],
+    [
+     "FYI",
+     1
+    ],
+    [
+     "Family",
+     1
+    ]
+   ],
+   "label_counts": [
+    [
+     "TOOL",
+     242
+    ],
+    [
+     "CARDINAL",
+     216
+    ],
+    [
+     "CONCEPT",
+     206
+    ],
+    [
+     "ORG",
+     93
+    ],
+    [
+     "PERSON",
+     64
+    ],
+    [
+     "DATE",
+     63
+    ],
+    [
+     "MONEY",
+     48
+    ],
+    [
+     "ORDINAL",
+     15
+    ],
+    [
+     "GPE",
+     12
+    ],
+    [
+     "PRODUCT",
+     11
+    ],
+    [
+     "PERCENT",
+     11
+    ],
+    [
+     "TIME",
+     10
+    ],
+    [
+     "WORK_OF_ART",
+     7
+    ],
+    [
+     "QUANTITY",
+     6
+    ],
+    [
+     "NORP",
+     5
+    ],
+    [
+     "EVENT",
+     2
+    ],
+    [
+     "LANGUAGE",
+     2
+    ],
+    [
+     "FAC",
+     1
+    ],
+    [
+     "LOC",
+     1
+    ],
+    [
+     "LAW",
+     1
+    ]
+   ]
+  },
+  "files": 34
+ },
+ "evaluation": {
+  "tone": {
+   "vader_default": {
+    "accuracy": 0.622,
+    "harsh_precision": 0.45,
+    "harsh_recall": 0.6,
+    "confusion": {
+     "kind": {
+      "kind": 15,
+      "neutral": 0,
+      "harsh": 0
+     },
+     "neutral": {
+      "kind": 0,
+      "neutral": 4,
+      "harsh": 11
+     },
+     "harsh": {
+      "kind": 2,
+      "neutral": 4,
+      "harsh": 9
+     }
+    },
+    "errors": [
+     {
+      "text": "blocking: the query is built from user input, so it is vulnerable to SQL injection. Use a parameterised query.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "blocking: this crashes with a TypeError when the customer row is missing.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "should: the bare except hides every error, including the KeyError on a missing price.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "should: add a test for an empty cart; calculate_total([]) currently fails.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "blocking: an attacker can delete any user's location by changing the id.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "should: this loads every order with no limit, so the page will get slower as data grows.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "blocking: the API key is committed in config.py and must be rotated.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "should: use Decimal instead of float for money to avoid rounding errors.",
+      "label": "neutral",
+      "predicted": "harsh"
+     }
+    ]
+   },
+   "domain_adapted": {
+    "accuracy": 0.844,
+    "harsh_precision": 0.857,
+    "harsh_recall": 0.8,
+    "confusion": {
+     "kind": {
+      "kind": 15,
+      "neutral": 0,
+      "harsh": 0
+     },
+     "neutral": {
+      "kind": 2,
+      "neutral": 11,
+      "harsh": 2
+     },
+     "harsh": {
+      "kind": 0,
+      "neutral": 3,
+      "harsh": 12
+     }
+    },
+    "errors": [
+     {
+      "text": "blocking: the query is built from user input, so it is vulnerable to SQL injection. Use a parameterised query.",
+      "label": "neutral",
+      "predicted": "kind"
+     },
+     {
+      "text": "should: this loads every order with no limit, so the page will get slower as data grows.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "blocking: the API key is committed in config.py and must be rotated.",
+      "label": "neutral",
+      "predicted": "kind"
+     },
+     {
+      "text": "should: kill the dead code in the else branch, it is never reached.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "Why would anyone write it like this? It's a mess.",
+      "label": "harsh",
+      "predicted": "neutral"
+     },
+     {
+      "text": "Honestly this whole PR is garbage, start over.",
+      "label": "harsh",
+      "predicted": "neutral"
+     },
+     {
+      "text": "Stop copying code from the internet without understanding it.",
+      "label": "harsh",
+      "predicted": "neutral"
+     }
+    ]
+   },
+   "n": 45
+  },
+  "tone_heldout": {
+   "vader_default": {
+    "accuracy": 0.7,
+    "harsh_precision": 0.556,
+    "harsh_recall": 0.833,
+    "confusion": {
+     "kind": {
+      "kind": 6,
+      "neutral": 0,
+      "harsh": 0
+     },
+     "neutral": {
+      "kind": 1,
+      "neutral": 3,
+      "harsh": 4
+     },
+     "harsh": {
+      "kind": 1,
+      "neutral": 0,
+      "harsh": 5
+     }
+    },
+    "errors": [
+     {
+      "text": "blocking: the path from the upload is joined without validation, so ../ can escape the uploads folder.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "should: the retry loop has no backoff, so a failing server gets ten requests in a row.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "blocking: delete_user never checks that the caller owns the account.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "should: the exception message drops the original traceback; use raise ... from err.",
+      "label": "neutral",
+      "predicted": "kind"
+     },
+     {
+      "text": "blocking: integer division truncates the average for odd totals.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "You clearly have no idea how threads work.",
+      "label": "harsh",
+      "predicted": "kind"
+     }
+    ]
+   },
+   "domain_adapted": {
+    "accuracy": 0.8,
+    "harsh_precision": 0.75,
+    "harsh_recall": 1.0,
+    "confusion": {
+     "kind": {
+      "kind": 6,
+      "neutral": 0,
+      "harsh": 0
+     },
+     "neutral": {
+      "kind": 2,
+      "neutral": 4,
+      "harsh": 2
+     },
+     "harsh": {
+      "kind": 0,
+      "neutral": 0,
+      "harsh": 6
+     }
+    },
+    "errors": [
+     {
+      "text": "blocking: the path from the upload is joined without validation, so ../ can escape the uploads folder.",
+      "label": "neutral",
+      "predicted": "kind"
+     },
+     {
+      "text": "should: the retry loop has no backoff, so a failing server gets ten requests in a row.",
+      "label": "neutral",
+      "predicted": "harsh"
+     },
+     {
+      "text": "should: the exception message drops the original traceback; use raise ... from err.",
+      "label": "neutral",
+      "predicted": "kind"
+     },
+     {
+      "text": "blocking: integer division truncates the average for odd totals.",
+      "label": "neutral",
+      "predicted": "harsh"
+     }
+    ]
+   },
+   "n": 20
+  }
+ },
+ "samples": {
+  "review-good": {
+   "track": "review",
+   "n_units": 5,
+   "n_words": 50,
+   "reading_seconds": 15,
+   "units": [
+    {
+     "text": "blocking: the query is built with an f-string from user input, so it is vulnerable to SQL injection. Use a parameterised query.",
+     "compound": 0.068,
+     "tone": "kind",
+     "has_reason": true,
+     "severity": "blocking",
+     "hedges": []
+    },
+    {
+     "text": "should: name can be None because the parameter is optional; return 400 instead.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": true,
+     "severity": "should",
+     "hedges": []
+    },
+    {
+     "text": "nit: close the connection with a context manager.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": "nit",
+     "hedges": []
+    },
+    {
+     "text": "praise: small, focused endpoint.",
+     "compound": 0.735,
+     "tone": "kind",
+     "has_reason": false,
+     "severity": "praise",
+     "hedges": []
+    },
+    {
+     "text": "Verdict: request changes.",
+     "compound": 0.153,
+     "tone": "kind",
+     "has_reason": false,
+     "severity": null,
+     "hedges": []
+    }
+   ],
+   "tones": {
+    "kind": 3,
+    "neutral": 2,
+    "harsh": 0
+   },
+   "hedges": {
+    "count": 0,
+    "terms": []
+   },
+   "reasons": {
+    "count": 2,
+    "ratio": 0.4
+   },
+   "severity": {
+    "blocking": 1,
+    "should": 1,
+    "nit": 1,
+    "praise": 1
+   },
+   "top_words": [
+    [
+     "query",
+     2
+    ],
+    [
+     "blocking",
+     1
+    ],
+    [
+     "built",
+     1
+    ],
+    [
+     "changes",
+     1
+    ],
+    [
+     "close",
+     1
+    ],
+    [
+     "connection",
+     1
+    ],
+    [
+     "context",
+     1
+    ],
+    [
+     "endpoint",
+     1
+    ]
+   ],
+   "tips": [
+    "Clear and direct. Nothing to flag."
+   ]
+  },
+  "review-harsh": {
+   "track": "review",
+   "n_units": 3,
+   "n_words": 13,
+   "reading_seconds": 4,
+   "units": [
+    {
+     "text": "This is wrong.",
+     "compound": -0.477,
+     "tone": "harsh",
+     "has_reason": false,
+     "severity": null,
+     "hedges": []
+    },
+    {
+     "text": "Why would anyone build SQL like this? Sloppy.",
+     "compound": -0.19,
+     "tone": "harsh",
+     "has_reason": false,
+     "severity": null,
+     "hedges": []
+    },
+    {
+     "text": "Add tests.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": null,
+     "hedges": []
+    }
+   ],
+   "tones": {
+    "kind": 0,
+    "neutral": 1,
+    "harsh": 2
+   },
+   "hedges": {
+    "count": 0,
+    "terms": []
+   },
+   "reasons": {
+    "count": 0,
+    "ratio": 0.0
+   },
+   "severity": {},
+   "top_words": [
+    [
+     "add",
+     1
+    ],
+    [
+     "anyone",
+     1
+    ],
+    [
+     "build",
+     1
+    ],
+    [
+     "sloppy",
+     1
+    ],
+    [
+     "sql",
+     1
+    ],
+    [
+     "tests",
+     1
+    ],
+    [
+     "wrong",
+     1
+    ]
+   ],
+   "tips": [
+    "2 comments may read as harsh to the author. Describe the code's behaviour and its effect, not the person.",
+    "No severity labels found. Start each comment with blocking:, should:, nit:, question: or praise:.",
+    "Consider one praise: comment. Good reviews say what was done well.",
+    "Only 0 of 3 comments explain why. Add because/so/otherwise to show your reasoning.",
+    "Very short answer. The grader looks for the cause, the evidence and how you'd prove it."
+   ]
+  },
+  "debug-hedgy": {
+   "track": "debug",
+   "n_units": 4,
+   "n_words": 22,
+   "reading_seconds": 7,
+   "units": [
+    {
+     "text": "I think maybe the bug is probably in the loop.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": null,
+     "hedges": [
+      "i think",
+      "maybe",
+      "probably"
+     ]
+    },
+    {
+     "text": "It might be the range.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": null,
+     "hedges": [
+      "might"
+     ]
+    },
+    {
+     "text": "I guess it stops early.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": null,
+     "hedges": [
+      "i guess"
+     ]
+    },
+    {
+     "text": "Not sure.",
+     "compound": -0.241,
+     "tone": "harsh",
+     "has_reason": false,
+     "severity": null,
+     "hedges": [
+      "not sure"
+     ]
+    }
+   ],
+   "tones": {
+    "kind": 0,
+    "neutral": 3,
+    "harsh": 1
+   },
+   "hedges": {
+    "count": 6,
+    "terms": [
+     "i guess",
+     "i think",
+     "maybe",
+     "might",
+     "not sure",
+     "probably"
+    ]
+   },
+   "reasons": {
+    "count": 0,
+    "ratio": 0.0
+   },
+   "severity": {},
+   "top_words": [
+    [
+     "bug",
+     1
+    ],
+    [
+     "early",
+     1
+    ],
+    [
+     "guess",
+     1
+    ],
+    [
+     "loop",
+     1
+    ],
+    [
+     "maybe",
+     1
+    ],
+    [
+     "might",
+     1
+    ],
+    [
+     "probably",
+     1
+    ],
+    [
+     "range",
+     1
+    ]
+   ],
+   "tips": [
+    "Only 0 of 4 sentences explain why. Add because/so/otherwise to show your reasoning.",
+    "6 hedges (i guess, i think, maybe, might). Commit to your diagnosis, or say exactly what you'd check to confirm it.",
+    "Very short answer. The grader looks for the cause, the evidence and how you'd prove it."
+   ]
+  },
+  "debug-strong": {
+   "track": "debug",
+   "n_units": 3,
+   "n_words": 34,
+   "reading_seconds": 10,
+   "units": [
+    {
+     "text": "Root cause: range(len(readings) - window) stops one window early because there are len - window + 1 windows.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": true,
+     "severity": null,
+     "hedges": []
+    },
+    {
+     "text": "Fix: add + 1 to the bound.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": null,
+     "hedges": []
+    },
+    {
+     "text": "Regression test: moving_average([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5].",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": null,
+     "hedges": []
+    }
+   ],
+   "tones": {
+    "kind": 0,
+    "neutral": 3,
+    "harsh": 0
+   },
+   "hedges": {
+    "count": 0,
+    "terms": []
+   },
+   "reasons": {
+    "count": 1,
+    "ratio": 0.333
+   },
+   "severity": {},
+   "top_words": [
+    [
+     "window",
+     3
+    ],
+    [
+     "len",
+     2
+    ],
+    [
+     "add",
+     1
+    ],
+    [
+     "bound",
+     1
+    ],
+    [
+     "cause",
+     1
+    ],
+    [
+     "early",
+     1
+    ],
+    [
+     "fix",
+     1
+    ],
+    [
+     "moving_average",
+     1
+    ]
+   ],
+   "tips": [
+    "Only 1 of 3 sentences explain why. Add because/so/otherwise to show your reasoning."
+   ]
+  },
+  "audit": {
+   "track": "audit",
+   "n_units": 3,
+   "n_words": 47,
+   "reading_seconds": 14,
+   "units": [
+    {
+     "text": "1. fastcsv does not exist on PyPI as far as I can verify, so the import fails; use csv.DictReader.",
+     "compound": 0.068,
+     "tone": "kind",
+     "has_reason": true,
+     "severity": null,
+     "hedges": []
+    },
+    {
+     "text": "2. except Exception: pass swallows errors, which means a missing file returns empty totals.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": true,
+     "severity": null,
+     "hedges": []
+    },
+    {
+     "text": "Rewritten prompt: Python 3.12, standard library only, read sales.csv with columns region and amount.",
+     "compound": 0.0,
+     "tone": "neutral",
+     "has_reason": false,
+     "severity": null,
+     "hedges": []
+    }
+   ],
+   "tones": {
+    "kind": 1,
+    "neutral": 2,
+    "harsh": 0
+   },
+   "hedges": {
+    "count": 0,
+    "terms": []
+   },
+   "reasons": {
+    "count": 2,
+    "ratio": 0.667
+   },
+   "severity": {},
+   "top_words": [
+    [
+     "amount",
+     1
+    ],
+    [
+     "columns",
+     1
+    ],
+    [
+     "empty",
+     1
+    ],
+    [
+     "errors",
+     1
+    ],
+    [
+     "except",
+     1
+    ],
+    [
+     "exception",
+     1
+    ],
+    [
+     "exist",
+     1
+    ],
+    [
+     "fails",
+     1
+    ]
+   ],
+   "tips": [
+    "Clear and direct. Nothing to flag."
+   ]
+  }
+ },
+ "pipeline": [
+  "tok2vec",
+  "tagger",
+  "parser",
+  "attribute_ruler",
+  "lemmatizer",
+  "entity_ruler",
+  "ner"
+ ],
+ "seconds": 5.3
+}
