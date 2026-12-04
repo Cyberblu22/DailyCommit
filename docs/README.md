@@ -18,6 +18,7 @@
 | [08-netlify-architecture.md](08-netlify-architecture.md) | What Netlify can run and the architecture we chose for the web app | agent-builder, everyone building the app |
 | [09-learner-profile.md](09-learner-profile.md) | Who the learner is and what "good" looks like for them | every agent |
 | [11-reading-ai-generated-code.md](11-reading-ai-generated-code.md) | How AI-generated code fails (hallucinated packages, security weaknesses, ignored requirements) and how to rewrite the prompt | ai-code-auditor, security-reviewer, code-review-mentor |
+| [12-nlp-features.md](12-nlp-features.md) | The NLP final: what NLTK and spaCy each do in the app, what Netlify can run, the build/browser architecture | nltk-expert, spacy-expert, pyodide-engineer, nlp-pipeline-engineer, nlp-evaluator |
 | [10-sources.md](10-sources.md) | Every source used, with links | everyone |
 | [decision-log.md](decision-log.md) | Decisions already made, so agents don't reopen them | orchestrator |
 | [expert-roster.md](expert-roster.md) | The team: every agent and every skill | everyone |

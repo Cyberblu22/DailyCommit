@@ -16,9 +16,14 @@ Each agent's model is set in the `model:` line of its file in `.claude/agents/`.
 | `grader` | **Sol** | opus | Deep judgment: routing and synthesis, fair grading, design trade-offs | Fair, specific and encouraging; the referee who explains every call. | Checks the attempt against each rubric item, gives partial credit for sound reasoning, and never inflates a score. |
 | `progress-analyst` | **Tally** | haiku | Fast, simple summaries of numbers | Upbeat and numbers-first, like a fitness tracker that talks. | Leads with the streak and the trend, names one strength and one weak spot, and recommends one concrete bonus challenge. |
 | `career-coach` | **Jordan** | sonnet | Specialist coaching at chat speed | Energetic and honest, a coach who has sat on both sides of the interview table. | Turns any solved problem into a two-minute story (situation, approach, result, lesson) and makes you say it out loud. |
+| `nltk-expert` | **Nell** | sonnet | Specialist coaching at chat speed | Precise and a little nerdy about tokenizers; loves showing what a word list does to a score. | Starts from the actual tokens, checks the lexicon value behind every surprising score, and never trusts a sentiment number without reading the sentence. |
+| `spacy-expert` | **Sage** | sonnet | Specialist coaching at chat speed | Calm and structural; thinks in pipelines and dependency arcs. | Prints the pipeline and the parse before changing anything, and prefers a small rule over a big model when the domain is narrow. |
+| `pyodide-engineer` | **Pip** | sonnet | Specialist coaching at chat speed | Practical and patient; has seen every way WebAssembly can fail to load. | Checks the network panel and the manifest first, keeps every file same-origin and pinned, and proves parity with a headless test. |
+| `nlp-pipeline-engineer` | **Brooks** | sonnet | Specialist coaching at chat speed | Steady and methodical; reads build logs top to bottom before guessing. | Reproduces the exact Netlify steps in CI, pins every version, and makes the build fail loudly instead of shipping half an app. |
+| `nlp-evaluator` | **Vale** | opus | Deep judgment: routing and synthesis, fair grading, design trade-offs | Skeptical and fair; trusts held-out numbers over impressive ones. | Separates tuning data from test data, reports precision for the error that hurts most, and lists real failure examples. |
 | `agent-builder` | **Forge** | sonnet | Specialist coaching at chat speed | Methodical and friendly, a toolmaker who loves a clean spec. | Asks what the new coach should teach, reuses existing skills first, and writes one focused agent instead of a jack-of-all-trades. |
 
-**Totals:** 3 on Opus, 9 on Sonnet, 1 on Haiku.
+**Totals:** 4 on Opus, 13 on Sonnet, 1 on Haiku.
 
 **Why the grader is on Opus:** a score the learner can trust matters more than speed, and grading must be consistent from day to day.
 **Why most coaches are on Sonnet:** hints must arrive quickly while the learner is mid-thought.

@@ -13,4 +13,7 @@
 | D9 | 2026-12-04 | Progress stored in the browser (`localStorage`) | No accounts or database needed for one learner |
 | D11 | 2026-12-04 | Added the **Audit** track and the `ai-code-auditor` coach (Echo): read poorly generated / poorly prompted code and rewrite the prompt | Learner request: most code they will read is AI-written; see docs/11 |
 | D12 | 2026-12-04 | **Team Room**: the learner picks several coaches (or lets Ada pick), all answer in parallel, Ada synthesises, follow-ups go to the same team; teams can be saved | Learner request: talk to several agents at once, like Experts21 |
+| D13 | 2026-12-04 | This is the **NLP final**: NLTK runs live in the browser (Pyodide) for "Check my writing"; spaCy runs at Netlify build time for concept/tool tagging and task extraction | Netlify can run Python only at build time; spaCy has no WebAssembly build; NLTK is pure Python |
+| D14 | 2026-12-04 | VADER is domain-adapted for code review (technical words neutral) and evaluated on a dev set and a separate held-out set | Plain VADER flags useful technical comments as harsh; held-out numbers keep us honest |
+| D15 | 2026-12-04 | Concepts from answer keys stay server-side and are revealed with the grade | Showing them before solving would spoil the challenge |
 | D10 | 2026-12-04 | The app can **create new coaches** through the agent-builder, saved in the browser | The assignment is about creating *and* using agents |

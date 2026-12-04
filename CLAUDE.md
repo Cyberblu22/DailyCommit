@@ -1,6 +1,6 @@
 # DailyCommit: a daily software-engineering workout with an AI coaching team
 
-This repository holds a team of 13 Claude Code agents that coach one software engineering student through a daily challenge (like chess.com's daily puzzle) across five tracks: Debug, Review, QA, Build and Audit (reading poorly generated or poorly prompted AI code), plus the web app that puts the team on Netlify.
+This repository holds a team of 18 Claude Code agents that coach one software engineering student through a daily challenge (like chess.com's daily puzzle) across five tracks: Debug, Review, QA, Build and Audit (reading poorly generated or poorly prompted AI code), plus the web app that puts the team on Netlify.
 
 ## The team
 
@@ -18,6 +18,11 @@ This repository holds a team of 13 Claude Code agents that coach one software en
 | `grader` | Sol | Scores submitted attempts |
 | `progress-analyst` | Tally | Trends and weak spots |
 | `career-coach` | Jordan | Interview stories and job search |
+| `nltk-expert` | Nell | NLTK: the in-browser writing check, corpus stats; NLP course help |
+| `spacy-expert` | Sage | spaCy: concept/tool tagging, task extraction; NLP course help |
+| `pyodide-engineer` | Pip | Runs NLTK in the browser with Pyodide |
+| `nlp-pipeline-engineer` | Brooks | Netlify Python build, requirements, CI |
+| `nlp-evaluator` | Vale | Measures NLP quality honestly (reports/nlp-evaluation.md) |
 | `agent-builder` | Forge | Creates new agents and skills (meta agent) |
 
 Full roster and shared skills: `docs/expert-roster.md`. Models and personalities: `docs/agent-brains.md`.
@@ -39,7 +44,9 @@ Full roster and shared skills: `docs/expert-roster.md`. Models and personalities
 ## Repository layout
 
 ```
-.claude/agents/      13 agents          .claude/skills/   19 skills (3 core + 16 specialist)
+.claude/agents/      18 agents          .claude/skills/   24 skills (3 core + 21 specialist)
+nlp/                 NLTK + spaCy code   data/             concept patterns, labelled tone sets
+nltk_data/           vendored NLTK data  reports/          nlp-evaluation.md (regenerated each build)
 knowledge/<agent>/   each agent's notes docs/             research pack, roster, brains, decisions
 challenges/          the daily challenge bank (answer keys stay server-side in the app)
 web/                 zero-dependency web app + Netlify Function (see web/README.md)
@@ -48,7 +55,8 @@ netlify.toml         Netlify build settings
 
 ## Working on the web app
 
-- Build: `cd web && node scripts/build.mjs` (reads `.claude/`, `knowledge/`, `docs/`, `challenges/`).
+- NLP (Python 3.12): `pip install -r requirements.txt && python nlp/build_nlp.py` (spaCy + NLTK → web/generated/). On Netlify this runs first; see docs/12-nlp-features.md.
+- Build: `cd web && node scripts/build.mjs` (reads `.claude/`, `knowledge/`, `docs/`, `challenges/`, `web/generated/`).
 - Test: `cd web && node scripts/test.mjs` (build + function tests with a mocked Claude API, no key needed).
 - Local run: `cd web && node scripts/dev.mjs` → http://localhost:8888 (needs `ANTHROPIC_API_KEY` for real answers).
 - Never put the API key in the browser code. It is read only in `web/netlify/lib/claude.mjs`.

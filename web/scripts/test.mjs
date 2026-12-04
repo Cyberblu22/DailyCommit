@@ -18,8 +18,9 @@ build();
 const team = JSON.parse(fs.readFileSync(path.join(WEB, "dist/data/team.json"), "utf8"));
 const bank = JSON.parse(fs.readFileSync(path.join(WEB, "dist/data/challenges.json"), "utf8"));
 
-await test("team has 13 agents with personas and models", () => {
-  assert.equal(team.length, 13);
+await test("team has 18 agents (including NLTK and spaCy experts) with personas and models", () => {
+  assert.equal(team.length, 18);
+  assert.ok(team.some((a) => a.name === "nltk-expert") && team.some((a) => a.name === "spacy-expert"));
   for (const a of team) { assert.ok(a.persona && a.title && ["opus", "sonnet", "haiku"].includes(a.model), a.name); }
 });
 await test("public data contains no system prompts", () => {
@@ -53,7 +54,7 @@ const daily = bank.challenges[0];
 await test("health reports config", async () => {
   const r = await api(new Request("http://localhost/api/health"));
   const j = await r.json();
-  assert.equal(j.ok, true); assert.equal(j.agents, 13); assert.equal(j.challenges, 30);
+  assert.equal(j.ok, true); assert.equal(j.agents, 18); assert.equal(j.challenges, 30);
 });
 await test("hint streams from the track coach and includes the hidden key in the system prompt only", async () => {
   const r = await post("hint", { challengeId: daily.id, level: 1, attempt: "maybe the list?" });
