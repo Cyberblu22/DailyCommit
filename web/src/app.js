@@ -127,6 +127,8 @@ async function api(path, body, { onText, onStart } = {}, tries = 0) {
       if (tries < 3 && (await askPassword(tries > 0 || !!password()))) return api(path, body, { onText, onStart }, tries + 1);
       throw new Error("Password required. Send your question again to enter it.");
     }
+    // A non-JSON 401 comes from Netlify's private-site lock, not from this app.
+    throw new Error("Netlify's private-site access for this browser expired. Reload the page, then try again.");
   }
   const type = res.headers.get("content-type") || "";
   if (!type.includes("ndjson")) {
