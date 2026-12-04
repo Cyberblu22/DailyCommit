@@ -45,8 +45,12 @@ TECHNICAL_NEUTRAL = (
     "leaks", "leaked", "lost", "lose", "loses", "miss", "missing", "missed", "broken", "break", "breaks",
     "reject", "rejected", "rejects", "deny", "denied", "hang", "hangs", "warning", "critical", "threat",
     "malicious", "steal", "stolen", "poison", "conflict", "conflicts", "debt", "stuck", "hard",
-    "no", "not", "never", "nothing", "without", "harm",
+    "harm", "empty", "avoid", "avoids", "stop", "stops", "stopped", "hide", "hides", "hidden", "exception",
+    "exceptions", "expired", "expire", "deprecated", "unused", "delete", "deleted", "remove", "removed", "drop",
+    "drops", "dropped", "lack", "lacks", "limit", "limited", "slow", "slower", "complex", "complicated",
 )
+# NOTE: negation words (no, not, never) are deliberately NOT neutralised: VADER's negation rule only
+# fires for words that are absent from its lexicon, so adding them would break "not good" handling.
 #: Dismissive words that VADER under-scores in review comments.
 REVIEW_HARSH = {
     "sloppy": -1.8, "lazy": -1.8, "hacky": -1.3, "nonsense": -1.6, "pointless": -1.5, "obviously": -0.8,
@@ -242,7 +246,7 @@ def corpus_stats(texts: list[str], top_n: int = 15) -> dict:
     }
 
 
-def evaluate_tone(rows: list[dict]) -> dict:
+def evaluate_tone(rows: list[dict]) -> dict:  # noqa: C901
     """Accuracy of the tone check on hand-labelled review comments, plain VADER vs domain-adapted."""
     labels = ("kind", "neutral", "harsh")
     out = {}

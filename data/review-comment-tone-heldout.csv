@@ -1,0 +1,21 @@
+text,label
+"praise: really clean separation between parsing and validation, thank you.",kind
+"Thanks for the thorough PR description, it saved me a lot of time.",kind
+"Great improvement, the new names make the intent obvious.",kind
+"nit: lovely tests; tiny suggestion to group the parametrize cases by partition.",kind
+"Well done handling the daylight saving edge case, that's easy to miss.",kind
+"Nice, using OrderedDict here keeps both operations O(1).",kind
+"blocking: the path from the upload is joined without validation, so ../ can escape the uploads folder.",neutral
+"should: the retry loop has no backoff, so a failing server gets ten requests in a row.",neutral
+"question: does this endpoint need to handle a page size of zero?",neutral
+"blocking: delete_user never checks that the caller owns the account.",neutral
+"should: the exception message drops the original traceback; use raise ... from err.",neutral
+"nit: this import is unused.",neutral
+"should: the cache grows without a limit, so memory will keep rising in production.",neutral
+"blocking: integer division truncates the average for odd totals.",neutral
+"This is embarrassing, did you test anything at all?",harsh
+"Terrible variable names, I can't follow any of this.",harsh
+"You clearly have no idea how threads work.",harsh
+"This is a stupid way to do it.",harsh
+"Rewrite this, it's a complete disaster.",harsh
+"Again with the copy-paste. Lazy.",harsh

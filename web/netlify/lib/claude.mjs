@@ -137,7 +137,7 @@ export async function* sseEvents(body) {
 }
 
 // Stream one Claude call to the browser as NDJSON.
-export function streamClaude({ agent, tier, extraSystem = "", messages, maxTokens = 1200, system }) {
+export function streamClaude({ agent, tier, extraSystem = "", messages, maxTokens = 1200, system, startExtra = {} }) {
   const m = modelFor(tier || AGENTS[agent]?.model || "sonnet");
   const params = {
     model: m.id,
@@ -153,7 +153,7 @@ export function streamClaude({ agent, tier, extraSystem = "", messages, maxToken
       let stopReason = null;
       let model = m.id;
       try {
-        send({ type: "start", agent, persona: AGENTS[agent]?.persona || null, model: m.id });
+        send({ type: "start", agent, persona: AGENTS[agent]?.persona || null, model: m.id, ...startExtra });
         const { res, error } = await openStream(params);
         if (error) { send({ type: "error", message: error }); return; }
         for await (const ev of sseEvents(res.body)) {

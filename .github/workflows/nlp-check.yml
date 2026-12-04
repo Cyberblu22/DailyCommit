@@ -25,9 +25,8 @@ jobs:
             echo "== commit $GITHUB_SHA"
             pip install -q -r requirements.txt && echo "pip ok" &&
             python nlp/build_nlp.py &&
-            node web/scripts/build.mjs &&
-            python web/scripts/fetch_pyodide.py &&
             node web/scripts/test.mjs &&
+            python web/scripts/fetch_pyodide.py &&
             node web/scripts/test-pyodide.mjs
           } 2>&1 | tee ci.log
       - name: Publish results to the ci-results branch

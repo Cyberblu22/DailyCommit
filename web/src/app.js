@@ -53,7 +53,7 @@ function save() {
 }
 
 // ---------------------------------------------------------------- data
-let TEAM = [], BANK = null, HEALTH = null;
+let TEAM = [], BANK = null, HEALTH = null, NLP = { available: false };
 const agentByName = (n) => TEAM.find((a) => a.name === n);
 function challengeForDate(d) {
   const n = BANK.challenges.length;
@@ -157,6 +157,89 @@ function coachRequest(agent) {
   return { custom: { persona, title, voice, style, focus, instructions } };
 }
 
+// ---------------------------------------------------------------- NLP: NLTK in the browser (Pyodide)
+const nltk = { worker: null, ready: null, pending: new Map(), seq: 0, status: "idle", versions: null, listeners: new Set() };
+function nltkStart() {
+  if (nltk.ready) return nltk.ready;
+  nltk.status = "loading";
+  nltk.ready = new Promise((resolve, reject) => {
+    let w;
+    try { w = new Worker("./nltk-worker.mjs", { type: "module" }); } catch (e) { reject(e); return; }
+    nltk.worker = w;
+    w.onmessage = (ev) => {
+      const m = ev.data || {};
+      if (m.type === "progress") nltk.listeners.forEach((f) => f(m.message));
+      else if (m.type === "ready") { nltk.status = "ready"; nltk.versions = m.versions; resolve(); }
+      else if (m.type === "init-error") { nltk.status = "error"; reject(new Error(m.error)); }
+      else if (m.id && nltk.pending.has(m.id)) { const p = nltk.pending.get(m.id); nltk.pending.delete(m.id); m.ok ? p.resolve(m) : p.reject(new Error(m.error)); }
+    };
+    w.onerror = (e) => { nltk.status = "error"; reject(new Error(e.message || "The NLTK worker failed to start.")); };
+  });
+  nltk.ready.catch(() => { nltk.ready = null; });
+  return nltk.ready;
+}
+async function nltkAnalyze(text, track, onProgress) {
+  if (onProgress) nltk.listeners.add(onProgress);
+  try {
+    await nltkStart();
+    const id = ++nltk.seq;
+    return await new Promise((resolve, reject) => { nltk.pending.set(id, { resolve, reject }); nltk.worker.postMessage({ id, type: "analyze", text, track }); });
+  } finally { if (onProgress) nltk.listeners.delete(onProgress); }
+}
+function libTag(lib, where) { return h("span", { class: `lib ${lib}` }, lib === "nltk" ? "NLTK" : "spaCy", where ? h("span", {}, where) : null); }
+
+function writingReport(data, ms) {
+  const tones = data.units.length ? h("ul", { class: "tones" }, data.units.map((u) => h("li", { class: `tone ${u.tone}` },
+    h("span", { class: "tone-tag", title: `VADER compound ${u.compound}` }, u.tone), h("span", {}, u.text),
+    u.has_reason ? h("span", { class: "chip-mini", title: "Explains why (because/so/which…)" }, "why ✓") : null))) : null;
+  return h("div", { class: "nlp-report stack" },
+    h("ul", { class: "tips" }, data.tips.map((t) => h("li", {}, t))),
+    h("div", { class: "nlp-stats" },
+      h("span", {}, h("b", {}, data.n_words), " words"),
+      h("span", {}, h("b", {}, data.n_units), data.track === "review" ? " comments" : " sentences"),
+      h("span", {}, h("b", {}, `${Math.round(data.reasons.ratio * 100)}%`), " explain why"),
+      h("span", {}, h("b", {}, data.hedges.count), " hedges"),
+      data.track === "review" ? h("span", {}, h("b", {}, Object.values(data.severity).reduce((a, b) => a + b, 0)), " severity labels") : null),
+    tones ? h("details", { open: data.track === "review" || null }, h("summary", {}, "Tone of each ", data.track === "review" ? "comment" : "sentence", " (VADER)"), tones) : null,
+    data.top_words.length ? h("p", { class: "muted small", style: "margin:0" }, "Top words (FreqDist, stopwords removed): ", data.top_words.map(([w, c]) => `${w} ${c}`).join(" · ")) : null,
+    h("p", { class: "muted small", style: "margin:0" }, `Analyzed in ${ms} ms in your browser${nltk.versions ? ` · NLTK ${nltk.versions.nltk} on Pyodide ${nltk.versions.pyodide}` : ""}. Nothing was sent to a server.`));
+}
+
+function writingCheck(getText, track, compact = false) {
+  const out = h("div", { "aria-live": "polite" });
+  const btn = h("button", { class: "btn", type: "button" }, "Check my writing");
+  btn.addEventListener("click", async () => {
+    const text = getText();
+    if (!text.trim()) { toast("Write something first."); return; }
+    btn.disabled = true;
+    const status = h("p", { class: "muted small" }, nltk.status === "ready" ? "Analyzing…" : "Starting NLTK in your browser…");
+    out.replaceChildren(status);
+    try {
+      const res = await nltkAnalyze(text, track, (msg) => { status.textContent = msg; });
+      out.replaceChildren(writingReport(res.data, res.ms));
+    } catch (err) {
+      out.replaceChildren(h("p", { class: "msg err" }, `The writing check couldn't run: ${err.message}`));
+    }
+    btn.disabled = false;
+  });
+  return h("section", { class: "nlp-box", "aria-label": "Writing check with NLTK" },
+    h("div", { class: "row" }, libTag("nltk", "in your browser"), h("strong", {}, "Writing check"), h("span", { class: "spacer" }), btn),
+    compact ? null : h("p", { class: "muted small", style: "margin:4px 0 0" }, track === "review"
+      ? "Tone of each comment, severity labels, and whether you explain why. Runs locally and doesn't use a hint."
+      : "Hedging, whether you explain why, and your key terms. Runs locally and doesn't use a hint."),
+    out);
+}
+
+function spacyPanel(chId) {
+  const t = NLP.available && NLP.challenges?.[chId];
+  if (!t || (!t.tasks.length && !t.tools.length)) return null;
+  return h("section", { class: "nlp-box", "aria-label": "Prompt read by spaCy" },
+    h("div", { class: "row" }, libTag("spacy", "at build time"), h("strong", {}, "What the prompt asks for")),
+    t.tasks.length ? h("ul", { class: "tasks" }, t.tasks.map((x) => { const [v, o] = x.split(" → "); return h("li", {}, h("b", {}, v), " ", o); })) : null,
+    t.tools.length ? h("div", { class: "row small" }, h("span", { class: "muted" }, "Tools mentioned:"), t.tools.map((x) => h("span", { class: "chip-mini" }, x))) : null,
+    h("p", { class: "muted small", style: "margin:4px 0 0" }, "Verb → object pairs from spaCy's dependency parse; tools from a custom EntityRuler."));
+}
+
 // ---------------------------------------------------------------- workbench (daily + bonus)
 // rec: the saved attempt record; ch: the challenge (public fields, plus key for bonus); persist(): save.
 function workbench(ch, rec, { isDaily, persist }) {
@@ -229,7 +312,14 @@ function workbench(ch, rec, { isDaily, persist }) {
     resultBox.replaceChildren(gradeCard(rec));
     const body = $(".grade-body", resultBox);
     try {
-      const text = await streamInto(body, "grade", { ...ref, attempt: rec.attempt, hintsUsed: rec.hintsUsed });
+      let concepts = [];
+      body.classList.add("md", "cursor");
+      const { text } = await api("grade", { ...ref, attempt: rec.attempt, hintsUsed: rec.hintsUsed }, {
+        onStart: (ev) => { concepts = ev.concepts || []; },
+        onText: (t) => { body.innerHTML = renderMarkdown(t); },
+      }).catch((err) => { body.classList.remove("cursor"); body.innerHTML = `<p><strong>Couldn't get a grade.</strong> ${escapeHtml(err.message)}</p>`; throw err; });
+      body.classList.remove("cursor");
+      rec.concepts = concepts;
       const m = text.match(/SCORE:\s*(\d{1,3})/i);
       const cap = HINT_CAPS[rec.hintsUsed] ?? 55;
       rec.score = m ? Math.min(cap, Math.max(0, Number(m[1]))) : null;
@@ -256,8 +346,9 @@ function workbench(ch, rec, { isDaily, persist }) {
       h("div", {}, h("div", { class: "muted small" }, "Graded by Sol, Assessment Judge"),
         r.focus ? h("div", {}, h("strong", {}, "Practice focus: "), r.focus) : null,
         isDaily && r.ratingAfter ? h("div", { class: "muted small" }, `Rating now ${r.ratingAfter}`) : null));
+    const concepts = r.concepts?.length ? h("div", { class: "row small concepts" }, libTag("spacy"), h("span", { class: "muted" }, "Concepts in this challenge:"), r.concepts.map((c) => h("span", { class: "chip-mini" }, c))) : null;
     const body = h("div", { class: "body grade-body md", html: r.grade ? renderMarkdown(r.grade) : "" });
-    return h("section", { class: "result", "aria-label": "Your grade" }, band, body);
+    return h("section", { class: "result", "aria-label": "Your grade" }, band, concepts, body);
   }
 
   if (rec.submitted) {
@@ -285,6 +376,7 @@ function workbench(ch, rec, { isDaily, persist }) {
       h("label", { class: "field", for: "attempt" }, "Your answer"),
       h("p", { id: "attempt-help", class: "muted small", style: "margin:0 0 8px" }, deliverableFor(ch.track)),
       attempt),
+    rec.submitted ? null : writingCheck(() => attempt.value, ch.track),
     h("div", {}, h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", {}, "Maximum score"), h("span", {}, rec.submitted ? "Locked" : `${3 - rec.hintsUsed} hint${3 - rec.hintsUsed === 1 ? "" : "s"} left`)), ladder),
     h("div", { class: "row" }, hintBtn, h("span", { class: "spacer" }), submitBtn),
     resultBox,
@@ -322,7 +414,8 @@ function challengeCard(ch) {
     h("h2", {}, ch.title),
     h("div", { class: "prompt-text md", html: renderMarkdown(ch.prompt) }),
     ch.ai_prompt ? h("div", { class: "ai-prompt" }, h("span", {}, "The prompt someone gave the AI"), ch.ai_prompt) : null,
-    codeBlock(ch.code, ch.language));
+    codeBlock(ch.code, ch.language),
+    spacyPanel(ch.id));
 }
 
 // ---------------------------------------------------------------- views
@@ -747,6 +840,7 @@ function viewProgress() {
     h("div", { class: "split" },
       h("section", { class: "sheet stack" }, h("h2", { style: "margin:0" }, "Average by track"), bars, h("p", { class: "muted small", style: "margin:0" }, "Last 10 attempts in each track.")),
       h("section", { class: "sheet stack" }, h("h2", { style: "margin:0" }, "Coach's read"), h("p", { class: "muted", style: "margin:0" }, "Tally, the progress analyst, reads your numbers and recommends one thing to practise."), h("div", { class: "row" }, reportBtn), report)),
+    conceptsPractised(hist),
     h("section", { class: "sheet stack" }, h("h2", { style: "margin:0" }, "History"),
       hist.length ? h("table", { class: "hist" }, h("thead", {}, h("tr", {}, ["Date", "Track", "Challenge", "Hints", "Score", "Practice focus"].map((t) => h("th", { class: t === "Hints" || t === "Score" ? "num" : null }, t)))),
         h("tbody", {}, hist.slice().reverse().map((r) => h("tr", {}, h("td", {}, r.date), h("td", {}, trackChip(r.track)), h("td", {}, r.title), h("td", { class: "num" }, r.hintsUsed), h("td", { class: "num" }, r.score ?? "–"), h("td", { class: "muted" }, r.focus || "")))))
@@ -754,6 +848,68 @@ function viewProgress() {
       h("div", { class: "row" }, exportBtn, h("label", { class: "btn quiet", for: "imp" }, "Import progress"), importInput, h("span", { class: "spacer" }),
         h("button", { class: "btn quiet", type: "button", onclick: () => { if (confirm("Delete all progress, chats and custom coaches in this browser? This can't be undone.")) { S = blankState(); save(); route(); } } }, "Reset everything"))));
 }
+
+function conceptsPractised(hist) {
+  const counts = new Map();
+  for (const r of hist) for (const c of r.concepts || []) counts.set(c, (counts.get(c) || 0) + 1);
+  const items = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  return h("section", { class: "sheet stack" },
+    h("div", { class: "row" }, h("h2", { style: "margin:0" }, "Concepts you've practised"), libTag("spacy", "at build time")),
+    items.length
+      ? h("div", { class: "row" }, items.map(([c, n]) => h("span", { class: "chip-mini big" }, c, n > 1 ? h("b", {}, ` ×${n}`) : null)))
+      : h("p", { class: "muted", style: "margin:0" }, "Submit a daily challenge and the concepts behind it appear here. spaCy finds them in each answer key when the site is built."));
+}
+
+// ---------------------------------------------------------------- Language Lab (NLP dashboard)
+function viewLab() {
+  const wrap = h("div", { class: "stack" });
+  wrap.append(h("h1", {}, "Language Lab"),
+    h("p", { class: "lede" }, "The NLP behind DailyCommit. NLTK checks your writing live in your browser; spaCy reads every challenge and the coaches' knowledge when the site is built. Each panel says which library made it."));
+  // live NLTK box
+  const ta = h("textarea", { id: "lab-text", rows: 5, placeholder: "Paste a code review comment, a bug explanation or any answer you wrote…" });
+  const trackSel = h("select", { id: "lab-track", "aria-label": "Analyze as" }, h("option", { value: "review" }, "Review comments (one per line)"), h("option", { value: "debug" }, "Explanation (sentences)"));
+  const box = writingCheck(() => ta.value, "review", true);
+  let current = box;
+  trackSel.addEventListener("change", () => { const nb = writingCheck(() => ta.value, trackSel.value, true); current.replaceWith(nb); current = nb; });
+  wrap.append(h("section", { class: "sheet stack" }, h("div", { class: "row" }, h("h2", { style: "margin:0" }, "Try it on any text"), libTag("nltk", "in your browser")),
+    h("p", { class: "muted", style: "margin:0" }, "NLTK 3.10 runs in a Web Worker through Pyodide (Python compiled to WebAssembly). The first run downloads the Python runtime, about 13 MB; after that it's cached."),
+    h("div", {}, h("label", { class: "field", for: "lab-text" }, "Text"), ta), h("div", { style: "max-width:320px" }, trackSel), box));
+
+  if (!NLP.available) {
+    wrap.append(h("div", { class: "banner" }, "The build-time NLP results aren't available in this build. They're created by `python nlp/build_nlp.py`, which runs in the Netlify build."));
+    return wrap;
+  }
+  const ev = NLP.evaluation.tone;
+  const evRow = (name, r) => h("tr", {}, h("td", {}, name), h("td", { class: "num" }, pct(r.accuracy)), h("td", { class: "num" }, pct(r.harsh_precision)), h("td", { class: "num" }, pct(r.harsh_recall)));
+  const conf = ev.domain_adapted.confusion;
+  wrap.append(h("section", { class: "sheet stack" },
+    h("div", { class: "row" }, h("h2", { style: "margin:0" }, "How accurate is the tone check?"), libTag("nltk", "at build time")),
+    h("p", { class: "muted", style: "margin:0" }, `VADER was built for social media, where words like crash, attack or kill signal anger. In code review they describe code. On ${ev.n} hand-labelled review comments (data/review-comment-tone.csv), neutralising technical words and adding review vocabulary changes accuracy like this:`),
+    h("table", { class: "hist" }, h("thead", {}, h("tr", {}, ["Version", "Accuracy", "Harsh precision", "Harsh recall"].map((t, i) => h("th", { class: i ? "num" : null }, t)))),
+      h("tbody", {}, evRow("VADER, default lexicon", ev.vader_default), evRow("Domain-adapted for code review", ev.domain_adapted))),
+    h("details", {}, h("summary", {}, "Confusion matrix and remaining errors (domain-adapted)"),
+      h("table", { class: "hist" }, h("thead", {}, h("tr", {}, h("th", {}, "label ↓ / predicted →"), ["kind", "neutral", "harsh"].map((t) => h("th", { class: "num" }, t)))),
+        h("tbody", {}, ["kind", "neutral", "harsh"].map((g) => h("tr", {}, h("td", {}, g), ["kind", "neutral", "harsh"].map((p) => h("td", { class: "num" }, conf[g][p])))))),
+      h("ul", {}, ev.domain_adapted.errors.map((e) => h("li", {}, `“${e.text}”: labelled ${e.label}, predicted ${e.predicted}`))))));
+
+  const c = NLP.corpus;
+  const maxW = c.nltk.top_words[0]?.[1] || 1;
+  wrap.append(h("div", { class: "split" },
+    h("section", { class: "sheet stack" }, h("div", { class: "row" }, h("h2", { style: "margin:0" }, "What the coaches talk about"), libTag("nltk", "at build time")),
+      h("p", { class: "muted small", style: "margin:0" }, `${c.files} files from docs/ and knowledge/: ${c.nltk.n_tokens.toLocaleString()} tokens, ${c.nltk.vocabulary.toLocaleString()} distinct content words. FreqDist with stopwords removed.`),
+      h("div", { class: "bars" }, c.nltk.top_words.slice(0, 12).map(([w, n]) => h("div", { class: "b" }, h("span", {}, w), h("span", { class: "t" }, h("i", { style: `width:${(n / maxW) * 100}%; --c: var(--qa)` })), h("span", { class: "muted", style: "text-align:right" }, n)))),
+      h("h3", { style: "margin:8px 0 0" }, "Collocations (bigram PMI, seen 3+ times)"),
+      h("div", { class: "row" }, c.nltk.collocations.map(([b]) => h("span", { class: "chip-mini big" }, b)))),
+    h("section", { class: "sheet stack" }, h("div", { class: "row" }, h("h2", { style: "margin:0" }, "Tools and concepts"), libTag("spacy", "at build time")),
+      h("p", { class: "muted small", style: "margin:0" }, `en_core_web_sm with an EntityRuler (TOOL and CONCEPT labels) placed before the statistical NER. Pipeline: ${NLP.pipeline.join(" → ")}.`),
+      h("h3", { style: "margin:4px 0 0" }, "Tools"), h("div", { class: "row" }, c.spacy.tools.map(([t, n]) => h("span", { class: "chip-mini big" }, t, h("b", {}, ` ${n}`)))),
+      h("h3", { style: "margin:4px 0 0" }, "Concepts"), h("div", { class: "row" }, c.spacy.concepts.slice(0, 24).map(([t, n]) => h("span", { class: "chip-mini big" }, t, h("b", {}, ` ${n}`)))),
+      c.spacy.named_by_model.length ? h("p", { class: "muted small", style: "margin:0" }, "Found by the statistical model alone (ORG/PRODUCT): ", c.spacy.named_by_model.map(([t]) => t).join(", ")) : null)));
+
+  wrap.append(h("p", { class: "muted small" }, `Built ${new Date(NLP.built_at).toLocaleString()} · Python ${NLP.versions.python} · NLTK ${NLP.versions.nltk} · spaCy ${NLP.versions.spacy} · ${NLP.versions.model} · ${NLP.seconds}s. Full report: reports/nlp-evaluation.md in the repository.`));
+  return wrap;
+}
+const pct = (x) => `${Math.round((x || 0) * 100)}%`;
 
 // ---------------------------------------------------------------- health banner
 function healthBanner() {
@@ -767,7 +923,7 @@ function updateVitals() {
   $("#v-streak").textContent = streak();
   $("#v-rating").textContent = S.rating;
 }
-const VIEWS = { today: viewToday, team: viewTeam, bonus: viewBonus, progress: viewProgress };
+const VIEWS = { today: viewToday, team: viewTeam, bonus: viewBonus, progress: viewProgress, lab: viewLab };
 function route() {
   const name = (location.hash.match(/^#\/(\w+)/) || [, "today"])[1];
   const view = VIEWS[name] ? name : "today";
@@ -780,8 +936,9 @@ function route() {
 async function boot() {
   $("#dlg-close").addEventListener("click", () => $("#dlg").close());
   try {
-    const [team, bank] = await Promise.all([fetch("data/team.json").then((r) => r.json()), fetch("data/challenges.json").then((r) => r.json())]);
-    TEAM = team; BANK = bank;
+    const [team, bank, nlp] = await Promise.all([fetch("data/team.json").then((r) => r.json()), fetch("data/challenges.json").then((r) => r.json()),
+      fetch("data/nlp.json").then((r) => r.json()).catch(() => ({ available: false }))]);
+    TEAM = team; BANK = bank; NLP = nlp;
   } catch {
     $("#view").replaceChildren(h("p", { class: "banner" }, "Couldn't load the app data. Reload the page."));
     return;

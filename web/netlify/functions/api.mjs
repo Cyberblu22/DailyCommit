@@ -57,6 +57,8 @@ const routes = {
     if (!attempt) return json(400, { error: "Write an attempt before submitting." });
     return streamClaude({
       agent: "grader", maxTokens: 900,
+      // concepts behind the answer key, found by spaCy at build time; revealed only once the learner submits
+      startExtra: { concepts: Array.isArray(ch.concepts) ? ch.concepts : [] },
       extraSystem: gradeTask(ch, { attempt, hintsUsed: Number(body.hintsUsed) || 0 }),
       messages: [{ role: "user", content: "Please grade my submission." }],
     });

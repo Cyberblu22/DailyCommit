@@ -35,8 +35,10 @@ def read_corpus() -> dict:
                  for p in sorted((ROOT / "knowledge").rglob("*.md")) if p.name != "README.md"}
     with open(ROOT / "data" / "review-comment-tone.csv", encoding="utf-8") as f:
         tone_rows = list(csv.DictReader(f))
+    with open(ROOT / "data" / "review-comment-tone-heldout.csv", encoding="utf-8") as f:
+        heldout_rows = list(csv.DictReader(f))
     samples = json.loads((ROOT / "data" / "writing-samples.json").read_text(encoding="utf-8"))
-    return {"challenges": challenges, "docs": docs, "knowledge": knowledge, "tone_rows": tone_rows, "samples": samples}
+    return {"challenges": challenges, "docs": docs, "knowledge": knowledge, "tone_rows": tone_rows, "heldout_rows": heldout_rows, "samples": samples}
 
 
 def main() -> int:
@@ -51,6 +53,7 @@ def main() -> int:
     import nltk
     knowledge_stats = wa.corpus_stats(list(corpus["knowledge"].values()) + list(corpus["docs"].values()))
     evaluation = wa.evaluate_tone(corpus["tone_rows"])
+    heldout = wa.evaluate_tone(corpus["heldout_rows"])
     samples = {s["id"]: wa.analyze(s["text"], s["track"]) for s in corpus["samples"]}
     challenge_nltk = {}
     for ch in corpus["challenges"]:
@@ -83,7 +86,7 @@ def main() -> int:
         "challenges": public,
         "corpus": {"nltk": knowledge_stats, "spacy": corpus_ents,
                    "files": len(corpus["knowledge"]) + len(corpus["docs"])},
-        "evaluation": {"tone": evaluation},
+        "evaluation": {"tone": evaluation, "tone_heldout": heldout},
         "samples": samples,
         "pipeline": [n for n, _ in nlp.pipeline],
         "seconds": round(time.perf_counter() - t0, 1),
@@ -108,6 +111,11 @@ def write_report(built: dict, private: dict) -> None:
         "| Version | Accuracy | Harsh precision | Harsh recall |", "|---|---|---|---|",
         f"| VADER default lexicon | {d['accuracy']} | {d['harsh_precision']} | {d['harsh_recall']} |",
         f"| Domain-adapted (technical words neutral, review words added) | {a['accuracy']} | {a['harsh_precision']} | {a['harsh_recall']} |", "",
+        "The word lists were tuned by looking at errors on this set, so these numbers are optimistic. The held-out set below "
+        f"(`data/review-comment-tone-heldout.csv`, {built['evaluation']['tone_heldout']['n']} comments written separately and never used for tuning) is the fairer estimate:", "",
+        "| Version (held-out) | Accuracy | Harsh precision | Harsh recall |", "|---|---|---|---|",
+        f"| VADER default lexicon | {built['evaluation']['tone_heldout']['vader_default']['accuracy']} | {built['evaluation']['tone_heldout']['vader_default']['harsh_precision']} | {built['evaluation']['tone_heldout']['vader_default']['harsh_recall']} |",
+        f"| Domain-adapted | {built['evaluation']['tone_heldout']['domain_adapted']['accuracy']} | {built['evaluation']['tone_heldout']['domain_adapted']['harsh_precision']} | {built['evaluation']['tone_heldout']['domain_adapted']['harsh_recall']} |", "",
         "Why it matters: plain VADER reads technical words (crash, injection, attacker, kill) as negative feelings, so neutral, "
         "useful review comments get flagged as harsh. Harsh precision is the number to watch: a false \"harsh\" flag teaches the learner the wrong lesson.", "",
         "Remaining errors (domain-adapted):", "",
