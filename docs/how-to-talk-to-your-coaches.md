@@ -9,7 +9,7 @@
 | To ask the track coach something | Use the chat box under the challenge; the coach can see your attempt and stays on the hint ladder until you submit |
 | The full explanation | Press **Show walkthrough** after you submit |
 | One specific coach | **Team** tab → click the coach → chat |
-| The whole team | **Team** tab → **Ask the whole team**: Ada picks the coaches, you watch each one answer, then she combines them |
+| Several coaches at once | **Team** tab → **Team Room**: tick the coaches you want (or choose *Let Ada pick*), ask, watch each answer side by side, then Ada combines them. Follow-ups go to the same team. **Save team** keeps the group for next time |
 | Extra practice | **Bonus** tab → Rook writes a new challenge, aimed at your weak spot if you like |
 | A new kind of coach | **Team** tab → **Create a coach**: describe it, Forge designs it, it joins your team |
 | Your trends | **Progress** tab → **Ask Tally for a report** |
@@ -22,6 +22,7 @@
 @agent-debugging-coach Here's my traceback from rust_tui: <paste>. Don't fix it. What should I check first?
 @agent-code-review-mentor Review this function I wrote for my weather app. Full review, I'm done with it: <paste>
 @agent-qa-test-engineer Here's the spec for my password validator. What partitions and boundaries am I missing?
+@agent-ai-code-auditor Here's what Copilot gave me for "parse the CSV and email the totals" (pasted). Don't fix it. Which lines would you distrust first?
 @agent-career-coach Turn yesterday's off-by-one bug into a two-minute interview story. Give me a draft I can rewrite.
 ```
 

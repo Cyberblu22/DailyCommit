@@ -45,6 +45,11 @@
 - OWASP SQL Injection Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 - OWASP Input Validation Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 
+## AI-generated code
+- Spracklen et al., *We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs* (USENIX Security 2025). https://arxiv.org/abs/2406.10279
+- Fu et al., *Security Weaknesses of Copilot-Generated Code in GitHub Projects* (ACM TOSEM 2025). https://arxiv.org/abs/2310.02059
+- The Register, *LLMs can't stop making up software dependencies* (2025). https://www.theregister.com/2025/04/12/ai_code_suggestions_sabotage_supply_chain/
+
 ## Platform
 - Netlify Functions API (streaming, limits). https://docs.netlify.com/build/functions/api/
 - Netlify file-based configuration (`netlify.toml`). https://docs.netlify.com/build/configure-builds/file-based-configuration/

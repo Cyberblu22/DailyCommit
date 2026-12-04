@@ -21,6 +21,7 @@ description: Write a daily or bonus challenge with one planted lesson, an answer
 | review | A pull request (description + diff-like code) | Severity-labelled comments, the blocking issue first, verdict |
 | qa | A spec (and sometimes an implementation) | Test cases by technique, inputs and expected results, spec questions |
 | build | A requirement with examples | Working code, edge cases, complexity, tests |
+| audit | A vague prompt (`ai_prompt`) and the AI-generated code it produced | Ranked issues tied to lines and to the prompt, hallucinations named, prompt-vs-model blame, rewritten prompt |
 
 ## Difficulty
 

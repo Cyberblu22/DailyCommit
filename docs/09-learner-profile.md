@@ -11,4 +11,5 @@
   - Review: leaves clear, prioritised comments a senior engineer would agree with.
   - QA: designs test cases from a spec with boundaries and invalid inputs covered.
   - Build: writes small, readable, tested functions and can explain trade-offs out loud.
+  - Audit: reads AI-generated code without being fooled by its confident surface, verifies APIs, and writes prompts precise enough to get correct code.
 - **Default language for challenges:** Python, with JavaScript and Rust appearing about one day in five.

@@ -18,6 +18,7 @@ description: Pick the fewest coaches that cover a question and write each a self
 | Scoring an attempt | `grader` |
 | Trends in practice history | `progress-analyst` |
 | Interviews, resume stories, job search | `career-coach` |
+| AI-generated code, vague prompts, hallucinated APIs | `ai-code-auditor` |
 | A new challenge | `puzzle-setter` |
 | A new kind of coach | `agent-builder` |
 

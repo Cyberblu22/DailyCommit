@@ -1,6 +1,6 @@
 # DailyCommit: a daily software-engineering workout with an AI coaching team
 
-This repository holds a team of 12 Claude Code agents that coach one software engineering student through a daily challenge (like chess.com's daily puzzle), plus the web app that puts the team on Netlify.
+This repository holds a team of 13 Claude Code agents that coach one software engineering student through a daily challenge (like chess.com's daily puzzle) across five tracks: Debug, Review, QA, Build and Audit (reading poorly generated or poorly prompted AI code), plus the web app that puts the team on Netlify.
 
 ## The team
 
@@ -12,6 +12,7 @@ This repository holds a team of 12 Claude Code agents that coach one software en
 | `code-review-mentor` | Priya | Review track |
 | `qa-test-engineer` | Quinn | QA track |
 | `software-engineer-mentor` | Marcus | Build track |
+| `ai-code-auditor` | Echo | Audit track: AI-generated code and prompts |
 | `systems-design-architect` | Iris | Design and trade-offs |
 | `security-reviewer` | Vera | Secure-coding habits |
 | `grader` | Sol | Scores submitted attempts |
@@ -38,7 +39,7 @@ Full roster and shared skills: `docs/expert-roster.md`. Models and personalities
 ## Repository layout
 
 ```
-.claude/agents/      12 agents          .claude/skills/   17 skills (3 core + 14 specialist)
+.claude/agents/      13 agents          .claude/skills/   19 skills (3 core + 16 specialist)
 knowledge/<agent>/   each agent's notes docs/             research pack, roster, brains, decisions
 challenges/          the daily challenge bank (answer keys stay server-side in the app)
 web/                 zero-dependency web app + Netlify Function (see web/README.md)

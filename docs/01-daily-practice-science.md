@@ -14,13 +14,13 @@ Pulling an answer out of your own head is itself a learning event, not just a me
 
 Practice spread across days is remembered better than the same amount of practice crammed into one sitting. A small daily dose is the simplest spacing schedule there is.
 
-**What this means for the app:** one challenge per day, 15–25 minutes. The four disciplines rotate, so each skill comes back every four days.
+**What this means for the app:** one challenge per day, 15–25 minutes. The five disciplines rotate, so each skill comes back every five days.
 
 ## 3. Desirable difficulties
 
 Bjork and Bjork describe conditions that make practice feel harder and slower but produce learning that lasts and transfers: spacing, interleaving different kinds of problems, and testing instead of re-reading. They also warn that these difficulties are "typically undesired": learners prefer whatever feels fluent.
 
-**What this means for the app:** interleave tracks (Debug → Review → QA → Build) rather than doing a week of only debugging. Keep challenges just beyond comfortable. The coaches should resist giving the answer just because the learner is frustrated; a stuck moment is part of the workout.
+**What this means for the app:** interleave tracks (Debug → Review → QA → Build → Audit) rather than doing a week of only debugging. Keep challenges just beyond comfortable. The coaches should resist giving the answer just because the learner is frustrated; a stuck moment is part of the workout.
 
 ## 4. Deliberate practice
 
