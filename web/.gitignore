@@ -2,3 +2,4 @@ dist/
 netlify/lib/generated/
 .netlify/
 node_modules/
+generated/

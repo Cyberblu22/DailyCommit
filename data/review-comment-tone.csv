@@ -1,0 +1,46 @@
+text,label
+"praise: extracting parse_row made this much easier to test, thanks!",kind
+"Nice work keeping this function small and focused.",kind
+"praise: great test names, they read like the spec.",kind
+"Thanks for adding the regression test, this is really helpful.",kind
+"Love the clear docstring here, it made the review easy.",kind
+"praise: good call using a parameterised query instead of string formatting.",kind
+"This is a neat solution to the pagination edge case, well done.",kind
+"Thanks for splitting this into small commits, much easier to follow.",kind
+"Great catch on the time zone bug, the fix looks right to me.",kind
+"I really like how you handled the empty-list case here.",kind
+"nit: nice refactor overall; maybe rename d to days_overdue for clarity.",kind
+"Good idea to inject the clock, that makes the tests deterministic.",kind
+"praise: the error messages are specific and helpful, thank you.",kind
+"Excellent, the retry logic now handles the timeout properly.",kind
+"Thanks, this is much cleaner than the previous version.",kind
+"blocking: the query is built from user input, so it is vulnerable to SQL injection. Use a parameterised query.",neutral
+"blocking: this crashes with a TypeError when the customer row is missing.",neutral
+"should: the bare except hides every error, including the KeyError on a missing price.",neutral
+"question: what happens if two threads call record_view at the same time?",neutral
+"should: add a test for an empty cart; calculate_total([]) currently fails.",neutral
+"blocking: an attacker can delete any user's location by changing the id.",neutral
+"nit: line 14 is longer than the style guide allows.",neutral
+"should: this loads every order with no limit, so the page will get slower as data grows.",neutral
+"blocking: the API key is committed in config.py and must be rotated.",neutral
+"question: is the timeout of 10 seconds intentional here?",neutral
+"should: use Decimal instead of float for money to avoid rounding errors.",neutral
+"blocking: the loop stops one element early, so the last window is missing.",neutral
+"should: kill the dead code in the else branch, it is never reached.",neutral
+"blocking: shell=True with the uploaded filename allows command injection.",neutral
+"should: the log line includes the card token, which leaks sensitive data.",neutral
+"This is wrong and you should know better by now.",harsh
+"Why would anyone write it like this? It's a mess.",harsh
+"This code is sloppy and unreadable.",harsh
+"Obviously this doesn't work. Did you even run it?",harsh
+"Honestly this whole PR is garbage, start over.",harsh
+"This is a lazy fix that just hides the real problem.",harsh
+"Seriously? Another bare except? This is amateur hour.",harsh
+"I can't believe this passed CI, it's terrible.",harsh
+"This naming is awful and confusing.",harsh
+"Clearly you didn't read the style guide.",harsh
+"What a hacky workaround, this is embarrassing.",harsh
+"This is pointless, just delete it.",harsh
+"Ugh, spaghetti code again. Please learn to structure things.",harsh
+"Stop copying code from the internet without understanding it.",harsh
+"This is the worst implementation I've reviewed this month.",harsh

@@ -131,11 +131,30 @@ function build() {
     publicChallenges.push(pub);
   }
 
+  // ---------- NLP outputs from nlp/build_nlp.py (NLTK + spaCy, Netlify build step 1) ----------
+  const genDirNlp = path.join(WEB, "generated");
+  let nlpPublic = { available: false, reason: "nlp/build_nlp.py has not run (it runs in the Netlify build)." };
+  const pubPath = path.join(genDirNlp, "nlp-public.json");
+  const privPath = path.join(genDirNlp, "nlp-private.json");
+  if (fs.existsSync(pubPath)) nlpPublic = JSON.parse(fs.readFileSync(pubPath, "utf8"));
+  if (fs.existsSync(privPath)) {
+    const priv = JSON.parse(fs.readFileSync(privPath, "utf8"));
+    for (const [id, v] of Object.entries(priv.challenges || {})) if (serverChallenges[id]) serverChallenges[id].concepts = v.concepts || [];
+  }
+  if (process.env.NETLIFY && !nlpPublic.available) {
+    throw new Error("NLP outputs are missing: the Netlify build command must run `python nlp/build_nlp.py` first.");
+  }
+
   // ---------- write outputs ----------
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.cpSync(path.join(WEB, "src"), DIST, { recursive: true });
   fs.mkdirSync(path.join(DIST, "data"), { recursive: true });
-  const buildInfo = { builtAt: new Date().toISOString(), agents: publicTeam.length, challenges: publicChallenges.length, epoch: "2026-12-01" };
+  fs.writeFileSync(path.join(DIST, "data", "nlp.json"), JSON.stringify(nlpPublic));
+  // In-browser NLTK (Pyodide) reads the analyzer and the NLTK data from the same origin.
+  fs.mkdirSync(path.join(DIST, "py"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "nlp", "writing_analyzer.py"), path.join(DIST, "py", "writing_analyzer.py"));
+  fs.cpSync(path.join(ROOT, "nltk_data"), path.join(DIST, "nltk_data"), { recursive: true });
+  const buildInfo = { builtAt: new Date().toISOString(), agents: publicTeam.length, challenges: publicChallenges.length, epoch: "2026-12-01", nlp: !!nlpPublic.available };
   fs.writeFileSync(path.join(DIST, "data", "team.json"), JSON.stringify(publicTeam, null, 1));
   fs.writeFileSync(path.join(DIST, "data", "challenges.json"), JSON.stringify({ ...buildInfo, challenges: publicChallenges }, null, 1));
 
@@ -150,6 +169,7 @@ function build() {
   console.log(`DailyCommit build: ${publicTeam.length} agents, ${publicChallenges.length} challenges`);
   console.log(`  dist/data/team.json (${kb(path.join(DIST, "data", "team.json"))})`);
   console.log(`  dist/data/challenges.json (${kb(path.join(DIST, "data", "challenges.json"))})`);
+  console.log(`  dist/data/nlp.json (${nlpPublic.available ? `NLTK ${nlpPublic.versions.nltk}, spaCy ${nlpPublic.versions.spacy}` : "not built: run python nlp/build_nlp.py"})`);
   console.log(`  netlify/lib/generated/server-data.mjs (${kb(path.join(genDir, "server-data.mjs"))})`);
 }
 

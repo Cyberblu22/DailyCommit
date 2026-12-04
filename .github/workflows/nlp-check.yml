@@ -1,0 +1,46 @@
+# Runs the same three build steps as Netlify, plus the tests, on every push to main.
+# Results (log, NLP outputs, evaluation report) are pushed to the `ci-results` branch for review.
+name: NLP build check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Build and test (same steps as Netlify)
+        env:
+          NLTK_DATA: ${{ github.workspace }}/nltk_data
+        run: |
+          set -o pipefail
+          {
+            echo "== commit $GITHUB_SHA"
+            pip install -q -r requirements.txt && echo "pip ok" &&
+            python nlp/build_nlp.py &&
+            node web/scripts/build.mjs &&
+            python web/scripts/fetch_pyodide.py &&
+            node web/scripts/test.mjs &&
+            node web/scripts/test-pyodide.mjs
+          } 2>&1 | tee ci.log
+      - name: Publish results to the ci-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp ci.log /tmp/out/ 2>/dev/null || true
+          cp -r web/generated /tmp/out/ 2>/dev/null || true
+          cp reports/nlp-evaluation.md /tmp/out/ 2>/dev/null || true
+          echo "${{ job.status }}" > /tmp/out/status.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan ci-results
+          git rm -rfq . && git clean -fdxq
+          cp -r /tmp/out/. .
+          git add -A && git commit -qm "CI results for $GITHUB_SHA"
+          git push -f origin ci-results

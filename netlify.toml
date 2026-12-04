@@ -1,16 +1,21 @@
-# Netlify builds the DailyCommit app in web/ with no extra settings.
-# The only thing to add in Netlify is the ANTHROPIC_API_KEY environment variable (APP_PASSWORD recommended).
+# Netlify builds DailyCommit from the repo root. Add ANTHROPIC_API_KEY (and APP_PASSWORD) in Netlify; nothing else.
+# Netlify installs requirements.txt (NLTK + spaCy + en_core_web_sm) automatically before the command runs.
+#   1) python nlp/build_nlp.py          NLTK + spaCy over the challenges and the team's knowledge → web/generated/*.json
+#   2) node web/scripts/build.mjs       agents + challenges + NLP outputs → web/dist (site) and server data (function)
+#   3) python web/scripts/fetch_pyodide.py   pinned, hash-checked Pyodide + NLTK wheel → web/dist/pyodide (NLTK in the browser)
 
 [build]
-  base = "web"                        # run the build inside web/ (the rest of the repo is still readable)
-  command = "node scripts/build.mjs"  # reads ../.claude, ../knowledge, ../docs, ../challenges; writes dist/ + server data
-  publish = "dist"                    # relative to base: web/dist
+  command = "python nlp/build_nlp.py && node web/scripts/build.mjs && python web/scripts/fetch_pyodide.py"
+  publish = "web/dist"
 
 [build.environment]
   NODE_VERSION = "22"
+  PYTHON_VERSION = "3.12"
+  NLTK_DATA = "/opt/build/repo/nltk_data"   # vendored; the build never calls nltk.download()
+  PIP_DISABLE_PIP_VERSION_CHECK = "1"
 
 [functions]
-  directory = "netlify/functions"     # relative to base: web/netlify/functions
+  directory = "web/netlify/functions"
   node_bundler = "esbuild"
 
 [[headers]]
@@ -23,3 +28,18 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/pyodide/:version/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/pyodide/:version/*.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
+
+[[headers]]
+  for = "/pyodide/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

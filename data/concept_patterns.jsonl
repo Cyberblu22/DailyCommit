@@ -1,0 +1,237 @@
+{"label": "CONCEPT", "pattern": "default argument", "id": "mutable default argument"}
+{"label": "CONCEPT", "pattern": "mutable default", "id": "mutable default argument"}
+{"label": "CONCEPT", "pattern": "mutable default argument", "id": "mutable default argument"}
+{"label": "CONCEPT", "pattern": "loop bound", "id": "off-by-one"}
+{"label": "CONCEPT", "pattern": "loop bounds", "id": "off-by-one"}
+{"label": "CONCEPT", "pattern": "off by one", "id": "off-by-one"}
+{"label": "CONCEPT", "pattern": "off-by-one", "id": "off-by-one"}
+{"label": "CONCEPT", "pattern": "closure", "id": "late binding closure"}
+{"label": "CONCEPT", "pattern": "closures", "id": "late binding closure"}
+{"label": "CONCEPT", "pattern": "late binding", "id": "late binding closure"}
+{"label": "CONCEPT", "pattern": "late binding closure", "id": "late binding closure"}
+{"label": "CONCEPT", "pattern": "late-binding", "id": "late binding closure"}
+{"label": "CONCEPT", "pattern": "injection", "id": "sql injection"}
+{"label": "CONCEPT", "pattern": "sql injection", "id": "sql injection"}
+{"label": "CONCEPT", "pattern": "parameterised queries", "id": "parameterised query"}
+{"label": "CONCEPT", "pattern": "parameterised query", "id": "parameterised query"}
+{"label": "CONCEPT", "pattern": "parameterized queries", "id": "parameterised query"}
+{"label": "CONCEPT", "pattern": "parameterized query", "id": "parameterised query"}
+{"label": "CONCEPT", "pattern": "prepared statement", "id": "parameterised query"}
+{"label": "CONCEPT", "pattern": "access control", "id": "authorization"}
+{"label": "CONCEPT", "pattern": "authorisation", "id": "authorization"}
+{"label": "CONCEPT", "pattern": "authorization", "id": "authorization"}
+{"label": "CONCEPT", "pattern": "idor", "id": "authorization"}
+{"label": "CONCEPT", "pattern": "ownership check", "id": "authorization"}
+{"label": "CONCEPT", "pattern": "authentication", "id": "authentication"}
+{"label": "CONCEPT", "pattern": "logged-in user", "id": "authentication"}
+{"label": "CONCEPT", "pattern": "login", "id": "authentication"}
+{"label": "CONCEPT", "pattern": "input validation", "id": "input validation"}
+{"label": "CONCEPT", "pattern": "validate input", "id": "input validation"}
+{"label": "CONCEPT", "pattern": "validation", "id": "input validation"}
+{"label": "CONCEPT", "pattern": "boundaries", "id": "boundary value analysis"}
+{"label": "CONCEPT", "pattern": "boundary", "id": "boundary value analysis"}
+{"label": "CONCEPT", "pattern": "boundary value", "id": "boundary value analysis"}
+{"label": "CONCEPT", "pattern": "boundary value analysis", "id": "boundary value analysis"}
+{"label": "CONCEPT", "pattern": "boundary values", "id": "boundary value analysis"}
+{"label": "CONCEPT", "pattern": "equivalence partitioning", "id": "equivalence partitioning"}
+{"label": "CONCEPT", "pattern": "partition", "id": "equivalence partitioning"}
+{"label": "CONCEPT", "pattern": "partitions", "id": "equivalence partitioning"}
+{"label": "CONCEPT", "pattern": "edge case", "id": "edge case"}
+{"label": "CONCEPT", "pattern": "edge cases", "id": "edge case"}
+{"label": "CONCEPT", "pattern": "regression test", "id": "regression test"}
+{"label": "CONCEPT", "pattern": "regression tests", "id": "regression test"}
+{"label": "CONCEPT", "pattern": "hypothesis property", "id": "property-based testing"}
+{"label": "CONCEPT", "pattern": "invariant", "id": "property-based testing"}
+{"label": "CONCEPT", "pattern": "invariants", "id": "property-based testing"}
+{"label": "CONCEPT", "pattern": "property based", "id": "property-based testing"}
+{"label": "CONCEPT", "pattern": "property-based", "id": "property-based testing"}
+{"label": "CONCEPT", "pattern": "property-based testing", "id": "property-based testing"}
+{"label": "CONCEPT", "pattern": "coverage", "id": "test that can't fail"}
+{"label": "CONCEPT", "pattern": "mock", "id": "test that can't fail"}
+{"label": "CONCEPT", "pattern": "mocked function", "id": "test that can't fail"}
+{"label": "CONCEPT", "pattern": "mocks", "id": "test that can't fail"}
+{"label": "CONCEPT", "pattern": "test that can't fail", "id": "test that can't fail"}
+{"label": "CONCEPT", "pattern": "decimal", "id": "decimal money"}
+{"label": "CONCEPT", "pattern": "decimal money", "id": "decimal money"}
+{"label": "CONCEPT", "pattern": "float for money", "id": "decimal money"}
+{"label": "CONCEPT", "pattern": "floating point", "id": "decimal money"}
+{"label": "CONCEPT", "pattern": "rounding", "id": "decimal money"}
+{"label": "CONCEPT", "pattern": "bare except", "id": "swallowed exception"}
+{"label": "CONCEPT", "pattern": "except exception: pass", "id": "swallowed exception"}
+{"label": "CONCEPT", "pattern": "silently", "id": "swallowed exception"}
+{"label": "CONCEPT", "pattern": "swallowed", "id": "swallowed exception"}
+{"label": "CONCEPT", "pattern": "swallowed exception", "id": "swallowed exception"}
+{"label": "CONCEPT", "pattern": "swallows", "id": "swallowed exception"}
+{"label": "CONCEPT", "pattern": "lock", "id": "race condition"}
+{"label": "CONCEPT", "pattern": "lost updates", "id": "race condition"}
+{"label": "CONCEPT", "pattern": "race condition", "id": "race condition"}
+{"label": "CONCEPT", "pattern": "race conditions", "id": "race condition"}
+{"label": "CONCEPT", "pattern": "read-modify-write", "id": "race condition"}
+{"label": "CONCEPT", "pattern": "threading.lock", "id": "race condition"}
+{"label": "CONCEPT", "pattern": "join", "id": "n+1 query"}
+{"label": "CONCEPT", "pattern": "n+1", "id": "n+1 query"}
+{"label": "CONCEPT", "pattern": "n+1 query", "id": "n+1 query"}
+{"label": "CONCEPT", "pattern": "round trips", "id": "n+1 query"}
+{"label": "CONCEPT", "pattern": "page size", "id": "pagination"}
+{"label": "CONCEPT", "pattern": "page_size", "id": "pagination"}
+{"label": "CONCEPT", "pattern": "pagination", "id": "pagination"}
+{"label": "CONCEPT", "pattern": "aware datetime", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "dst", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "naive datetime", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "time zone", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "time zones", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "timezone", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "utc", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "zoneinfo", "id": "time zones"}
+{"label": "CONCEPT", "pattern": "clock injection", "id": "clock injection"}
+{"label": "CONCEPT", "pattern": "fake clock", "id": "clock injection"}
+{"label": "CONCEPT", "pattern": "freeze", "id": "clock injection"}
+{"label": "CONCEPT", "pattern": "inject the clock", "id": "clock injection"}
+{"label": "CONCEPT", "pattern": "injected clock", "id": "clock injection"}
+{"label": "CONCEPT", "pattern": "mock timers", "id": "clock injection"}
+{"label": "CONCEPT", "pattern": "integer underflow", "id": "integer underflow"}
+{"label": "CONCEPT", "pattern": "overflow", "id": "integer underflow"}
+{"label": "CONCEPT", "pattern": "underflow", "id": "integer underflow"}
+{"label": "CONCEPT", "pattern": "unsigned", "id": "integer underflow"}
+{"label": "CONCEPT", "pattern": "usize", "id": "integer underflow"}
+{"label": "CONCEPT", "pattern": "option", "id": "option type"}
+{"label": "CONCEPT", "pattern": "option type", "id": "option type"}
+{"label": "CONCEPT", "pattern": "async", "id": "async await"}
+{"label": "CONCEPT", "pattern": "async await", "id": "async await"}
+{"label": "CONCEPT", "pattern": "await", "id": "async await"}
+{"label": "CONCEPT", "pattern": "foreach", "id": "async await"}
+{"label": "CONCEPT", "pattern": "promise", "id": "async await"}
+{"label": "CONCEPT", "pattern": "promise.all", "id": "async await"}
+{"label": "CONCEPT", "pattern": "cleartimeout", "id": "debounce"}
+{"label": "CONCEPT", "pattern": "debounce", "id": "debounce"}
+{"label": "CONCEPT", "pattern": "settimeout", "id": "debounce"}
+{"label": "CONCEPT", "pattern": "least recently used", "id": "lru cache"}
+{"label": "CONCEPT", "pattern": "lru", "id": "lru cache"}
+{"label": "CONCEPT", "pattern": "lru cache", "id": "lru cache"}
+{"label": "CONCEPT", "pattern": "move_to_end", "id": "lru cache"}
+{"label": "CONCEPT", "pattern": "ordereddict", "id": "lru cache"}
+{"label": "CONCEPT", "pattern": "comparator", "id": "sorting and tie-breaks"}
+{"label": "CONCEPT", "pattern": "sort key", "id": "sorting and tie-breaks"}
+{"label": "CONCEPT", "pattern": "sorted", "id": "sorting and tie-breaks"}
+{"label": "CONCEPT", "pattern": "sorting and tie-breaks", "id": "sorting and tie-breaks"}
+{"label": "CONCEPT", "pattern": "tie break", "id": "sorting and tie-breaks"}
+{"label": "CONCEPT", "pattern": "tie-break", "id": "sorting and tie-breaks"}
+{"label": "CONCEPT", "pattern": "complexity", "id": "time complexity"}
+{"label": "CONCEPT", "pattern": "o(1)", "id": "time complexity"}
+{"label": "CONCEPT", "pattern": "o(n log n)", "id": "time complexity"}
+{"label": "CONCEPT", "pattern": "o(n)", "id": "time complexity"}
+{"label": "CONCEPT", "pattern": "time complexity", "id": "time complexity"}
+{"label": "CONCEPT", "pattern": "rate limit", "id": "rate limiting"}
+{"label": "CONCEPT", "pattern": "rate limiter", "id": "rate limiting"}
+{"label": "CONCEPT", "pattern": "rate limiting", "id": "rate limiting"}
+{"label": "CONCEPT", "pattern": "sliding window", "id": "rate limiting"}
+{"label": "CONCEPT", "pattern": "token bucket", "id": "rate limiting"}
+{"label": "CONCEPT", "pattern": "double charge", "id": "idempotency"}
+{"label": "CONCEPT", "pattern": "double submit", "id": "idempotency"}
+{"label": "CONCEPT", "pattern": "idempotency", "id": "idempotency"}
+{"label": "CONCEPT", "pattern": "idempotent", "id": "idempotency"}
+{"label": "CONCEPT", "pattern": "cache", "id": "caching"}
+{"label": "CONCEPT", "pattern": "caching", "id": "caching"}
+{"label": "CONCEPT", "pattern": "redis", "id": "caching"}
+{"label": "CONCEPT", "pattern": "does not exist", "id": "hallucinated api"}
+{"label": "CONCEPT", "pattern": "doesn't exist", "id": "hallucinated api"}
+{"label": "CONCEPT", "pattern": "hallucinated", "id": "hallucinated api"}
+{"label": "CONCEPT", "pattern": "hallucinated api", "id": "hallucinated api"}
+{"label": "CONCEPT", "pattern": "hallucination", "id": "hallucinated api"}
+{"label": "CONCEPT", "pattern": "slopsquatting", "id": "hallucinated api"}
+{"label": "CONCEPT", "pattern": "command injection", "id": "command injection"}
+{"label": "CONCEPT", "pattern": "shell", "id": "command injection"}
+{"label": "CONCEPT", "pattern": "shell=true", "id": "command injection"}
+{"label": "CONCEPT", "pattern": "../", "id": "path traversal"}
+{"label": "CONCEPT", "pattern": "path traversal", "id": "path traversal"}
+{"label": "CONCEPT", "pattern": "secure_filename", "id": "path traversal"}
+{"label": "CONCEPT", "pattern": "api key", "id": "secrets management"}
+{"label": "CONCEPT", "pattern": "environment variable", "id": "secrets management"}
+{"label": "CONCEPT", "pattern": "rotate", "id": "secrets management"}
+{"label": "CONCEPT", "pattern": "rotated", "id": "secrets management"}
+{"label": "CONCEPT", "pattern": "secret", "id": "secrets management"}
+{"label": "CONCEPT", "pattern": "secrets", "id": "secrets management"}
+{"label": "CONCEPT", "pattern": "secrets management", "id": "secrets management"}
+{"label": "CONCEPT", "pattern": "log line", "id": "logging hygiene"}
+{"label": "CONCEPT", "pattern": "logging", "id": "logging hygiene"}
+{"label": "CONCEPT", "pattern": "logging hygiene", "id": "logging hygiene"}
+{"label": "CONCEPT", "pattern": "logs", "id": "logging hygiene"}
+{"label": "CONCEPT", "pattern": "certificate", "id": "tls verification"}
+{"label": "CONCEPT", "pattern": "tls", "id": "tls verification"}
+{"label": "CONCEPT", "pattern": "tls verification", "id": "tls verification"}
+{"label": "CONCEPT", "pattern": "verify=false", "id": "tls verification"}
+{"label": "CONCEPT", "pattern": "backoff", "id": "timeouts and retries"}
+{"label": "CONCEPT", "pattern": "exponential backoff", "id": "timeouts and retries"}
+{"label": "CONCEPT", "pattern": "retries", "id": "timeouts and retries"}
+{"label": "CONCEPT", "pattern": "retry", "id": "timeouts and retries"}
+{"label": "CONCEPT", "pattern": "timeout", "id": "timeouts and retries"}
+{"label": "CONCEPT", "pattern": "timeouts and retries", "id": "timeouts and retries"}
+{"label": "CONCEPT", "pattern": "prompt", "id": "prompt writing"}
+{"label": "CONCEPT", "pattern": "prompt writing", "id": "prompt writing"}
+{"label": "CONCEPT", "pattern": "rewrite the prompt", "id": "prompt writing"}
+{"label": "CONCEPT", "pattern": "rewritten prompt", "id": "prompt writing"}
+{"label": "CONCEPT", "pattern": "invented", "id": "invented requirements"}
+{"label": "CONCEPT", "pattern": "invented requirements", "id": "invented requirements"}
+{"label": "CONCEPT", "pattern": "never requested", "id": "invented requirements"}
+{"label": "CONCEPT", "pattern": "not requested", "id": "invented requirements"}
+{"label": "CONCEPT", "pattern": "over-engineered", "id": "invented requirements"}
+{"label": "CONCEPT", "pattern": "over-engineering", "id": "invented requirements"}
+{"label": "CONCEPT", "pattern": "counter", "id": "data structure choice"}
+{"label": "CONCEPT", "pattern": "data structure choice", "id": "data structure choice"}
+{"label": "CONCEPT", "pattern": "defaultdict", "id": "data structure choice"}
+{"label": "CONCEPT", "pattern": "dict", "id": "data structure choice"}
+{"label": "CONCEPT", "pattern": "hash map", "id": "data structure choice"}
+{"label": "CONCEPT", "pattern": "anchored", "id": "regex parsing"}
+{"label": "CONCEPT", "pattern": "regex", "id": "regex parsing"}
+{"label": "CONCEPT", "pattern": "regex parsing", "id": "regex parsing"}
+{"label": "CONCEPT", "pattern": "regular expression", "id": "regex parsing"}
+{"label": "CONCEPT", "pattern": "blocking", "id": "code review severity"}
+{"label": "CONCEPT", "pattern": "code review severity", "id": "code review severity"}
+{"label": "CONCEPT", "pattern": "nit", "id": "code review severity"}
+{"label": "CONCEPT", "pattern": "request changes", "id": "code review severity"}
+{"label": "CONCEPT", "pattern": "verdict", "id": "code review severity"}
+{"label": "CONCEPT", "pattern": "base62", "id": "url shortener design"}
+{"label": "CONCEPT", "pattern": "collision", "id": "url shortener design"}
+{"label": "CONCEPT", "pattern": "read-heavy", "id": "url shortener design"}
+{"label": "CONCEPT", "pattern": "redirect", "id": "url shortener design"}
+{"label": "CONCEPT", "pattern": "url shortener design", "id": "url shortener design"}
+{"label": "TOOL", "pattern": "Python", "id": "Python"}
+{"label": "TOOL", "pattern": "JavaScript", "id": "JavaScript"}
+{"label": "TOOL", "pattern": "Rust", "id": "Rust"}
+{"label": "TOOL", "pattern": "Flask", "id": "Flask"}
+{"label": "TOOL", "pattern": "FastAPI", "id": "FastAPI"}
+{"label": "TOOL", "pattern": "SQLAlchemy", "id": "SQLAlchemy"}
+{"label": "TOOL", "pattern": "sqlite3", "id": "sqlite3"}
+{"label": "TOOL", "pattern": "pandas", "id": "pandas"}
+{"label": "TOOL", "pattern": "Polars", "id": "Polars"}
+{"label": "TOOL", "pattern": "requests", "id": "requests"}
+{"label": "TOOL", "pattern": "pytest", "id": "pytest"}
+{"label": "TOOL", "pattern": "unittest", "id": "unittest"}
+{"label": "TOOL", "pattern": "Hypothesis", "id": "Hypothesis"}
+{"label": "TOOL", "pattern": "pdb", "id": "pdb"}
+{"label": "TOOL", "pattern": "git bisect", "id": "git bisect"}
+{"label": "TOOL", "pattern": "Node", "id": "Node"}
+{"label": "TOOL", "pattern": "node:test", "id": "node:test"}
+{"label": "TOOL", "pattern": "MDN", "id": "MDN"}
+{"label": "TOOL", "pattern": "OWASP", "id": "OWASP"}
+{"label": "TOOL", "pattern": "LibreOffice", "id": "LibreOffice"}
+{"label": "TOOL", "pattern": "Werkzeug", "id": "Werkzeug"}
+{"label": "TOOL", "pattern": "Redis", "id": "Redis"}
+{"label": "TOOL", "pattern": "Postgres", "id": "Postgres"}
+{"label": "TOOL", "pattern": "PyPI", "id": "PyPI"}
+{"label": "TOOL", "pattern": "npm", "id": "npm"}
+{"label": "TOOL", "pattern": "collections", "id": "collections"}
+{"label": "TOOL", "pattern": "datetime", "id": "datetime"}
+{"label": "TOOL", "pattern": "threading", "id": "threading"}
+{"label": "TOOL", "pattern": "subprocess", "id": "subprocess"}
+{"label": "TOOL", "pattern": "Copilot", "id": "Copilot"}
+{"label": "TOOL", "pattern": "Cargo", "id": "Cargo"}
+{"label": "TOOL", "pattern": "logging", "id": "logging"}
+{"label": "TOOL", "pattern": "React", "id": "React"}
+{"label": "TOOL", "pattern": "Netlify", "id": "Netlify"}
+{"label": "TOOL", "pattern": "Pyodide", "id": "Pyodide"}
+{"label": "TOOL", "pattern": "NLTK", "id": "NLTK"}
+{"label": "TOOL", "pattern": "spaCy", "id": "spaCy"}
+{"label": "TOOL", "pattern": "VADER", "id": "VADER"}
+{"label": "TOOL", "pattern": "Claude", "id": "Claude"}
+{"label": "TOOL", "pattern": "GitHub", "id": "GitHub"}

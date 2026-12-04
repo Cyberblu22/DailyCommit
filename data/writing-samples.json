@@ -1,0 +1,7 @@
+[
+  {"id": "review-good", "track": "review", "text": "blocking: the query is built with an f-string from user input, so it is vulnerable to SQL injection. Use a parameterised query.\nshould: name can be None because the parameter is optional; return 400 instead.\nnit: close the connection with a context manager.\npraise: small, focused endpoint.\nVerdict: request changes."},
+  {"id": "review-harsh", "track": "review", "text": "This is wrong.\nWhy would anyone build SQL like this? Sloppy.\nAdd tests."},
+  {"id": "debug-hedgy", "track": "debug", "text": "I think maybe the bug is probably in the loop. It might be the range. I guess it stops early. Not sure."},
+  {"id": "debug-strong", "track": "debug", "text": "Root cause: range(len(readings) - window) stops one window early because there are len - window + 1 windows.\nFix: add + 1 to the bound.\nRegression test: moving_average([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5].\n```python\nassert moving_average([5], 1) == [5.0]\n```"},
+  {"id": "audit", "track": "audit", "text": "1. fastcsv does not exist on PyPI as far as I can verify, so the import fails; use csv.DictReader.\n2. except Exception: pass swallows errors, which means a missing file returns empty totals.\nRewritten prompt: Python 3.12, standard library only, read sales.csv with columns region and amount."}
+]

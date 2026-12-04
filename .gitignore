@@ -1,0 +1,3 @@
+web/generated/
+.cache/
+__pycache__/
