@@ -44,12 +44,14 @@ export async function setupNltk(pyodide, getBytes, manifest, progress = () => {}
   pyodide.FS.writeFile(`${sitePackages}/writing_analyzer.py`, await getBytes("py/writing_analyzer.py"));
 
   progress("warmup", "Warming up");
-  // NLTK 3.10 refuses data directories other accounts can write to and calls os.geteuid(),
-  // which Emscripten lacks. Provide it and make /nltk_data private so the check passes as designed.
+  // NLTK 3.10 refuses data directories other accounts can write to and calls os.geteuid() and
+  // os.getgroups(), which Emscripten lacks. Provide it and make /nltk_data private so the check passes as designed.
   pyodide.runPython(`
 import importlib, os
 if not hasattr(os, "geteuid"):
     os.geteuid = os.getuid
+if not hasattr(os, "getgroups"):  # NLTK's is_writable() calls it; Emscripten lacks it (seen when running in Node)
+    os.getgroups = lambda: []
 for root, dirs, files in os.walk(${JSON.stringify(NLTK_DATA_DIR)}):
     os.chmod(root, 0o755)
     for f in files:
