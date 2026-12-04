@@ -1,0 +1,29 @@
+{
+  "id": "25-audit-convert-the-upload",
+  "track": "audit",
+  "title": "Convert the upload",
+  "difficulty": 3,
+  "language": "python",
+  "minutes": 25,
+  "coach": "ai-code-auditor",
+  "ai_prompt": "flask endpoint that takes an uploaded word doc and converts it to pdf with libreoffice, return the pdf",
+  "prompt": "Audit this AI-generated endpoint. Rank the issues (security first), mark prompt-caused vs model-caused, flag anything to verify in the docs, and rewrite the prompt.",
+  "code": "import os, subprocess\nfrom flask import Flask, request, send_file\n\napp = Flask(__name__)\nUPLOADS = \"/tmp/uploads\"\n\n@app.post(\"/convert\")\ndef convert():\n    f = request.files[\"file\"]\n    path = os.path.join(UPLOADS, f.filename)\n    f.save(path)\n    subprocess.run(f\"soffice --headless --convert-to pdf {path} --outdir {UPLOADS}\", shell=True)\n    pdf = path.rsplit(\".\", 1)[0] + \".pdf\"\n    return send_file(pdf)",
+  "key": {
+    "solution": "Blocking (model): command injection: `shell=True` with a user-controlled filename (`a.docx; rm -rf ~`), CWE-78. Use a list of args with no shell, plus a generated filename. Blocking: path traversal: `f.filename` like `../../app/config.py` writes outside UPLOADS; use `werkzeug.utils.secure_filename` or ignore the client name and use a UUID. Should: no file-type or size validation (MAX_CONTENT_LENGTH, extension/magic check). Should: no `check=True`/timeout on subprocess; failure → send_file on a missing PDF → 500; a hostile document could hang soffice. Should: files never deleted; concurrent uploads with the same name collide. Should: no auth/rate limit on an expensive endpoint. Prompt-caused: no security requirements, no limits, no error behaviour, no environment. Rewritten prompt: 'Flask 3 endpoint POST /convert accepting one .docx up to 10 MB. Save it under a random UUID name in a temp directory (ignore the client filename). Run LibreOffice via subprocess.run with a list of arguments (no shell), check=True, timeout=60. Return the PDF; on conversion failure return 422 with a JSON error. Delete temp files afterwards. Include pytest tests for: valid file, wrong extension, too large, conversion failure (mock subprocess).'",
+    "rubric": [
+      "Flags command injection via shell=True with the user filename",
+      "Flags path traversal via the client-supplied filename",
+      "Flags missing validation (type/size) or missing timeout/check on subprocess",
+      "Notes cleanup/collision or missing auth/rate limiting",
+      "Separates prompt gaps (no security/limits/errors) from model errors",
+      "Rewrites the prompt with security constraints and tests"
+    ],
+    "hints": [
+      "Find every place a value from the user ends up. Which two lines use `f.filename`?",
+      "What does `shell=True` do with characters like `;` in that string?",
+      "What could a filename like `../../something` do in `os.path.join`? Then check the Werkzeug docs for a helper that cleans filenames."
+    ],
+    "lesson": "Never pass user input to a shell or a file path; the prompt must ask for security, or the model won't add it."
+  }
+}

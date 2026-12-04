@@ -1,0 +1,27 @@
+{
+  "id": "28-qa-split-the-bill",
+  "track": "qa",
+  "title": "Split the bill",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "qa-test-engineer",
+  "prompt": "Design test cases for this spec. Group by technique; give input, expected output and why. Include at least one property-based idea. List spec questions.",
+  "code": "SPEC: split_bill(total_cents: int, people: int) -> list[int]\n\nSplit a bill into `people` shares in whole cents.\nShares must add up exactly to total_cents.\nNo two shares may differ by more than 1 cent; larger shares come first.\npeople must be >= 1; total_cents must be >= 0. Otherwise raise ValueError.",
+  "key": {
+    "solution": "Even split: (1000, 4) -> [250,250,250,250]. Remainder: (1000, 3) -> [334,333,333]; (1001, 4) -> [251,250,250,250]; (2, 3) -> [1,1,0]. Boundaries: people=1 -> [total]; total=0 -> zeros; people > total. Invalid: people 0, negative people, negative total -> ValueError; non-int (10.5) -> spec question. Properties (Hypothesis): sum(shares) == total; len == people; max - min <= 1; sorted descending. Questions: types (float cents?), huge people counts (memory), should order be by person?",
+    "rubric": [
+      "Tests even split and remainder splits with exact expected lists",
+      "Tests boundaries (people=1, total=0, people > total)",
+      "Tests invalid input raising ValueError",
+      "States at least one property (sum preserved, max-min<=1, length)",
+      "Raises spec questions"
+    ],
+    "hints": [
+      "What's the simplest case where the money doesn't divide evenly? Where does the leftover cent go?",
+      "Which inputs sit at the edges of the allowed ranges?",
+      "Instead of listing outputs, what rules must every output obey no matter the input? Those can become property-based tests (look at Hypothesis)."
+    ],
+    "lesson": "When outputs vary, test the invariants (sum, length, spread) as properties."
+  }
+}

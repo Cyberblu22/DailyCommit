@@ -1,0 +1,27 @@
+{
+  "id": "21-debug-due-today",
+  "track": "debug",
+  "title": "Due today?",
+  "difficulty": 3,
+  "language": "python",
+  "minutes": 25,
+  "coach": "debugging-coach",
+  "prompt": "Users in Miami (UTC-5) report that tasks due 'today' disappear from their Today list every evening after 7 pm. The server runs in UTC. Find the root cause, explain it, describe the fix, and give a test that would have caught it.",
+  "code": "from datetime import datetime, date\n\ndef is_due_today(task_due: date) -> bool:\n    \"\"\"task_due is the calendar date the user picked in their own time zone.\"\"\"\n    return task_due == datetime.utcnow().date()\n\n# Server clock: 2026-12-05 00:30 UTC  (= 2026-12-04 19:30 in Miami)\n# Task due 2026-12-04 -> is_due_today returns False",
+  "key": {
+    "solution": "`datetime.utcnow().date()` is today's date in UTC, but `task_due` is a date in the user's time zone. From 19:00 Miami time (00:00 UTC) the UTC date is already tomorrow, so 'today' tasks stop matching. Fix: compute today in the user's zone: `datetime.now(ZoneInfo(user_tz)).date()` with `zoneinfo`; pass the user's tz (and inject a clock for testing). Also, `datetime.utcnow()` returns a naive datetime and is deprecated since Python 3.12; prefer `datetime.now(timezone.utc)`. Test: freeze 'now' at 2026-12-05T00:30Z, user tz America/New_York, task_due 2026-12-04 -> True; and DST-boundary cases.",
+    "rubric": [
+      "Identifies comparing a local calendar date with the UTC date",
+      "Explains why it breaks only after 19:00 local (UTC midnight)",
+      "Proposes computing today in the user's time zone (zoneinfo) and passing tz in",
+      "Proposes injecting/freezing the clock for a deterministic test",
+      "Mentions naive vs aware datetimes or utcnow deprecation"
+    ],
+    "hints": [
+      "Which time zone is `task_due` in? Which time zone is `utcnow()` in?",
+      "At 19:30 in Miami, what is the date in UTC?",
+      "To test this you can't wait until evening. How could the function receive 'now' instead of reading the clock itself? Then look at the `zoneinfo` module docs."
+    ],
+    "lesson": "A date only means something in a time zone; compare dates in the same zone and inject the clock for tests."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "26-debug-rust-last-item-of-an-empty-list",
+  "track": "debug",
+  "title": "Rust: last item of an empty list",
+  "difficulty": 2,
+  "language": "rust",
+  "minutes": 20,
+  "coach": "debugging-coach",
+  "prompt": "This works in testing, but in production the program panics with 'attempt to subtract with overflow' (debug build). Find the root cause, explain it, fix it idiomatically, and give a test.",
+  "code": "fn last_reading(readings: &Vec<f64>) -> f64 {\n    let last_index = readings.len() - 1;\n    readings[last_index]\n}\n\nfn main() {\n    let empty: Vec<f64> = Vec::new();\n    println!(\"{}\", last_reading(&empty));\n}",
+  "key": {
+    "solution": "`readings.len()` is a `usize` (unsigned). For an empty Vec, `0 - 1` underflows: it panics in debug builds and wraps to usize::MAX in release, where the index then panics out of bounds. The function's signature also promises an f64 even when there is none. Idiomatic fix: return `Option<f64>` and use `readings.last().copied()`; take `&[f64]` instead of `&Vec<f64>`. Callers handle `None`. Test: `#[test] fn empty_is_none() { assert_eq!(last_reading(&[]), None); }` and one with values.",
+    "rubric": [
+      "Identifies unsigned (usize) underflow on an empty Vec",
+      "Explains debug panic vs release wrap behaviour or the follow-on index panic",
+      "Proposes returning Option and using .last()",
+      "Gives a #[test] for the empty case",
+      "Mentions &[f64] over &Vec<f64> or caller handling (bonus)"
+    ],
+    "hints": [
+      "What type does `len()` return in Rust? Can that type be negative?",
+      "What is `0 - 1` for that type? Check what the Rust Book says about integer overflow in debug vs release.",
+      "If there's no last reading, what should this function return? Look at `Option` and the slice method `.last()`."
+    ],
+    "lesson": "Unsigned lengths can't go below zero; model 'maybe nothing' with Option instead of an index calculation."
+  }
+}

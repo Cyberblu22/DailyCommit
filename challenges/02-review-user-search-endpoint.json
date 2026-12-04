@@ -1,0 +1,28 @@
+{
+  "id": "02-review-user-search-endpoint",
+  "track": "review",
+  "title": "User search endpoint",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "code-review-mentor",
+  "prompt": "Review this pull request as if you were the senior engineer on the team. Write review comments with severity labels (blocking, should, nit, question, praise), most important first, and finish with a verdict.",
+  "code": "# PR #42: \"Add user search to admin panel\"\n# Description: lets admins search users by name. Tested manually, works great.\n\nimport sqlite3\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\n\n@app.route(\"/admin/search\")\ndef search_users():\n    name = request.args.get(\"name\")\n    conn = sqlite3.connect(\"app.db\")\n    cur = conn.cursor()\n    cur.execute(f\"SELECT id, name, email FROM users WHERE name LIKE '%{name}%'\")\n    rows = cur.fetchall()\n    return jsonify([{\"id\": r[0], \"name\": r[1], \"email\": r[2]} for r in rows])",
+  "key": {
+    "solution": "Blocking: SQL injection: the query is built with an f-string from user input; `name=' OR '1'='1` (or a UNION) dumps data. Use a parameterised query: `cur.execute(\"... WHERE name LIKE ?\", (f\"%{name}%\",))`. Blocking: the route is under /admin but has no authentication/authorization check, so anyone can list all users' emails. Should: `name` may be None (missing param) -> searches for '%None%'; validate and return 400. Should: connection is never closed; use a context manager. Should: no tests; manual testing only. Nit: unbounded result set; consider a limit/pagination. Praise: small, focused endpoint. Verdict: request changes.",
+    "rubric": [
+      "Flags the SQL injection as blocking and names the parameterised-query fix",
+      "Flags the missing auth/authorization check on an admin route",
+      "Notices missing input validation (name can be None)",
+      "Notices resource handling (connection not closed) or missing tests",
+      "Uses severity labels and orders comments by importance",
+      "Gives a clear verdict (request changes)"
+    ],
+    "hints": [
+      "Follow `name` from where it enters the program to where it's used. Who controls that value?",
+      "Look at how the SQL string is built. What happens if `name` contains a single quote?",
+      "Imagine you're not an admin. What in this code stops you calling /admin/search? Then try writing your first comment as `blocking: <what> — <why> — <direction>`."
+    ],
+    "lesson": "Never build SQL with string formatting, and never trust a URL path like /admin to enforce permissions."
+  }
+}

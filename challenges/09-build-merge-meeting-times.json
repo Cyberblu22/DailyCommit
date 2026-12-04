@@ -1,0 +1,28 @@
+{
+  "id": "09-build-merge-meeting-times",
+  "track": "build",
+  "title": "Merge meeting times",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 25,
+  "coach": "software-engineer-mentor",
+  "prompt": "Implement `merge_intervals(intervals)`: given a list of [start, end] pairs (unsorted, start <= end), merge all overlapping or touching intervals and return them sorted. Include edge cases, complexity, and tests.",
+  "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    \"\"\"\n    >>> merge_intervals([[1, 3], [8, 10], [2, 6], [10, 12]])\n    [[1, 6], [8, 12]]\n    \"\"\"\n    ...",
+  "key": {
+    "solution": "Sort by start (copy, don't mutate input): `ordered = sorted(intervals)`. Walk: if `start <= merged[-1][1]` extend `merged[-1][1] = max(merged[-1][1], end)`, else append a new [start, end]. Touching intervals ([8,10],[10,12]) merge because of <=. Edge cases: empty list -> []; single interval; fully contained ([1,10],[2,3]) needs max(); duplicates. Complexity O(n log n) time for the sort, O(n) space. Tests: docstring example; containment; empty; unsorted input unchanged afterwards.",
+    "rubric": [
+      "Sorts by start before merging",
+      "Uses max() so contained intervals don't shrink the end",
+      "Merges touching intervals as specified",
+      "Handles empty input and single interval",
+      "States O(n log n) complexity",
+      "Includes tests (including containment)"
+    ],
+    "hints": [
+      "Would this be easier if the intervals were in some order? Which order?",
+      "Once sorted, you only ever need to compare the current interval with one other interval. Which one?",
+      "Test your idea on [[1, 10], [2, 3]]. Does the merged end stay 10?"
+    ],
+    "lesson": "Sorting first often turns a pairwise problem into a single pass."
+  }
+}

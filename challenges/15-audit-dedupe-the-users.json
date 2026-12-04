@@ -1,0 +1,28 @@
+{
+  "id": "15-audit-dedupe-the-users",
+  "track": "audit",
+  "title": "Dedupe the users",
+  "difficulty": 1,
+  "language": "javascript",
+  "minutes": 15,
+  "coach": "ai-code-auditor",
+  "ai_prompt": "remove duplicate users from this array, users are duplicates if they have the same email",
+  "prompt": "Audit this AI-generated code against the prompt. Rank the problems, mark prompt-caused vs model-caused, flag anything to verify, and rewrite the prompt.",
+  "code": "// Removes duplicate users efficiently using modern JS.\nfunction dedupeUsers(users) {\n  return users.uniqueBy(u => u.email).sort((a, b) => a.name > b.name);\n}",
+  "key": {
+    "solution": "Model problems: `Array.prototype.uniqueBy` does not exist in JavaScript (hallucinated; check MDN) → TypeError at runtime. Use a Set/Map keyed by email. The sort comparator returns a boolean, but comparators must return a negative/zero/positive number; results are inconsistent across engines (use `a.name.localeCompare(b.name)`). Sorting was never requested (invented requirement) and `sort` mutates in place. Prompt problems: doesn't say whether email comparison is case-insensitive / trimmed ('Bob@x.com' vs 'bob@x.com '), which duplicate to keep (first? most recent?), whether to preserve order, or what to do with missing emails. Rewritten prompt: 'JavaScript (ES2022, no libraries). Given an array of {id, name, email}, return a new array without duplicates, where emails are compared after trim() and toLowerCase(). Keep the first occurrence and preserve the original order. Users with no email are kept. Don't mutate the input. Include 3 node:test tests.'",
+    "rubric": [
+      "Flags `uniqueBy` as a non-existent (hallucinated) array method and says how to verify (MDN)",
+      "Flags the boolean-returning sort comparator",
+      "Flags the invented sorting requirement / mutation",
+      "Identifies prompt gaps: case/whitespace in emails, which duplicate to keep, order",
+      "Rewrites the prompt precisely"
+    ],
+    "hints": [
+      "Check each method call against MDN's Array reference. Does every one exist?",
+      "What must a sort comparator return? What does this one return?",
+      "Re-read the prompt: did anyone ask for sorting? And are 'Bob@x.com' and 'bob@x.com' duplicates? The prompt didn't say."
+    ],
+    "lesson": "Verify every method against the docs, and treat anything the prompt didn't ask for as a suspect."
+  }
+}

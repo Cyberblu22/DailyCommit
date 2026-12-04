@@ -1,0 +1,28 @@
+{
+  "id": "29-build-design-a-class-url-shortener",
+  "track": "build",
+  "title": "Design: a class URL shortener",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 25,
+  "coach": "systems-design-architect",
+  "prompt": "Design a URL shortener for your class (about 200 students, a few thousand links per semester, some links shared on social media). Describe the core operations, data model, how short codes are generated, the simplest architecture, what breaks first if a link goes viral, and two failure cases. Pseudocode is fine; no full implementation needed.",
+  "code": "Requirements:\n- POST /links {url} -> {code}        (logged-in students only)\n- GET /{code}       -> 302 redirect to the url\n- Codes are short (≤ 7 chars) and hard to guess\n- Show a click count per link to its owner",
+  "key": {
+    "solution": "Core ops: create link (rare), redirect (frequent; read-heavy). Data: links(code PK, url, owner_id, created_at, clicks). Codes: random 7 chars from base62 (62^7 ≈ 3.5e12) via `secrets`, retry on PK collision; avoid sequential IDs (guessable). Validate URL scheme (http/https only) to avoid javascript: links / open-redirect abuse; rate-limit creation per user. Architecture: one small web app + one database (SQLite/Postgres) is enough; numbers are tiny. Viral link: redirect reads dominate; click counting as UPDATE per hit contends on one row, so cache code→url in memory/Redis and batch click increments (or a queue); serve redirects without hitting the DB. Failure cases: DB down → redirects fail (cache helps); duplicate submit → two codes (acceptable or dedupe per owner+url); deleted link → 404/410. Trade-offs: 302 vs 301 (301 caches in browsers, losing click counts).",
+    "rubric": [
+      "Identifies read-heavy redirect vs rare create",
+      "Sensible data model with code as key",
+      "Code generation that is short, random (secrets/base62) and handles collisions",
+      "Simplest architecture justified by the numbers",
+      "Names what breaks first when viral (DB reads / click-count writes) and a fix (cache, batching)",
+      "Covers failure cases or security (URL validation, rate limits, 301 vs 302)"
+    ],
+    "hints": [
+      "Which operation happens far more often: creating links or following them?",
+      "How many possible 7-character codes are there with letters and digits? How would you pick one that's hard to guess?",
+      "A link goes viral: 1,000 redirects per second, each updating the same click-count row. Which part struggles first, and how could you avoid touching the database on every click?"
+    ],
+    "lesson": "Size the design to the numbers, then name what breaks first and the next step."
+  }
+}

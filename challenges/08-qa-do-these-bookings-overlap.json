@@ -1,0 +1,28 @@
+{
+  "id": "08-qa-do-these-bookings-overlap",
+  "track": "qa",
+  "title": "Do these bookings overlap?",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "qa-test-engineer",
+  "prompt": "Design test cases for this function, including the ones that would catch the bug if there is one. Group by technique and give input, expected output and why. List spec questions.",
+  "code": "SPEC: Two room bookings conflict if they share any minute.\nA booking that ends at 10:00 and one that starts at 10:00 do NOT conflict.\nTimes are datetime objects on the same day. start < end for valid bookings.\n\ndef overlaps(a_start, a_end, b_start, b_end) -> bool:\n    return a_start <= b_end and b_start <= a_end",
+  "key": {
+    "solution": "The implementation uses <= so back-to-back bookings (a ends 10:00, b starts 10:00) are reported as conflicting, contradicting the spec; correct is `a_start < b_end and b_start < a_end`. Cases: clearly separate (9-10, 11-12) -> False; partial overlap (9-11, 10-12) -> True; containment (9-12, 10-11) -> True; identical -> True; back-to-back both orders (9-10, 10-11) and (10-11, 9-10) -> False (catches the bug); one-minute overlap (9-10:01, 10-11) -> True; symmetry: swapping a and b gives the same answer. Invalid: start == end (zero-length), start > end -> spec question (raise?). Questions: zero-length bookings? different days/time zones? seconds precision?",
+    "rubric": [
+      "Includes a back-to-back case that catches the <= bug",
+      "Covers separate, partial overlap, containment and identical cases",
+      "Tests symmetry (order of a and b)",
+      "Includes a minimal one-minute overlap boundary",
+      "Raises invalid-input questions (zero-length or start > end)",
+      "Explains why each case matters"
+    ],
+    "hints": [
+      "Draw two bookings on a timeline. How many different ways can two intervals sit relative to each other?",
+      "The spec makes one specific promise about touching bookings. Write that exact case down.",
+      "Evaluate the implementation by hand for a=9:00-10:00, b=10:00-11:00. Does it agree with the spec's sentence about 10:00?"
+    ],
+    "lesson": "Boundaries in the spec (\"ends at 10:00 and starts at 10:00\") are where < vs <= bugs live."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "10-audit-the-robust-retry-wrapper",
+  "track": "audit",
+  "title": "The \"robust\" retry wrapper",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "ai-code-auditor",
+  "ai_prompt": "make this API call robust: requests.get(url)",
+  "prompt": "Audit the AI's answer. Rank the problems, mark prompt-caused vs model-caused issues, flag anything to verify in the docs, and rewrite the prompt.",
+  "code": "import requests\nimport time\n\ndef robust_get(url):\n    \"\"\"Robust GET with retries. Handles all errors.\"\"\"\n    for attempt in range(10):\n        try:\n            resp = requests.get(url, verify=False)\n            return resp.json()\n        except:\n            time.sleep(attempt)\n    return {}",
+  "key": {
+    "solution": "Model problems: `verify=False` disables TLS certificate checking (security; man-in-the-middle). No timeout: `requests.get` without `timeout=` can hang forever (the requests docs recommend always setting one). Bare `except` retries everything, including programming errors and KeyboardInterrupt, and retries 4xx errors that will never succeed; `resp.raise_for_status()` is never called, so a 500 with an HTML body raises in .json() and is retried blindly, while a 404 JSON error body is returned as success. Returns `{}` on total failure, so callers can't tell failure from an empty response. Linear backoff starting at 0, 10 attempts: up to 45s of sleeping. 'Handles all errors' docstring is false comfort. Prompt problems: 'robust' undefined: which errors to retry, how many times, total time budget, what to return or raise on failure, whether the endpoint is idempotent. Rewritten prompt: 'Python 3.12 with requests. Wrap GET <url> with: timeout 5s; retry up to 3 times only on connection errors, timeouts and 502/503/504, with exponential backoff (0.5s, 1s, 2s); keep TLS verification on; call raise_for_status; on final failure raise the last exception; return the parsed JSON. Include pytest tests using a mocked session.'",
+    "rubric": [
+      "Flags verify=False as a security problem",
+      "Flags the missing timeout",
+      "Flags the bare except / retrying non-retryable errors (4xx, programming errors)",
+      "Flags returning {} on failure (caller can't tell failure from empty)",
+      "Identifies that 'robust' was undefined in the prompt (prompt-caused)",
+      "Rewrites the prompt with retry policy, timeout, failure behaviour and tests"
+    ],
+    "hints": [
+      "Read every argument passed to `requests.get`. Is each one there for a good reason? Is anything important missing?",
+      "What does the caller receive if all 10 attempts fail? Can they tell that apart from a real empty response?",
+      "List what 'robust' could mean (which errors, how many retries, how long, what on failure). The prompt never said. Your rewrite should."
+    ],
+    "lesson": "'Robust' isn't a spec: say which errors to retry, the time budget and failure behaviour, or the model will guess, often insecurely."
+  }
+}

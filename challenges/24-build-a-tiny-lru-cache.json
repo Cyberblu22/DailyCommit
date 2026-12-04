@@ -1,0 +1,27 @@
+{
+  "id": "24-build-a-tiny-lru-cache",
+  "track": "build",
+  "title": "A tiny LRU cache",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 25,
+  "coach": "software-engineer-mentor",
+  "prompt": "Implement `LRUCache(capacity)` with `get(key)` (returns the value or None, and marks the key as recently used) and `put(key, value)` (inserts/updates; evicts the least recently used key when over capacity). Both should be O(1). Explain your data structure choice and give tests.",
+  "code": "class LRUCache:\n    def __init__(self, capacity: int):\n        ...\n\n    def get(self, key):\n        ...\n\n    def put(self, key, value) -> None:\n        ...\n\n# cache = LRUCache(2); cache.put(\"a\", 1); cache.put(\"b\", 2)\n# cache.get(\"a\")        # -> 1, \"a\" is now most recent\n# cache.put(\"c\", 3)     # evicts \"b\"\n# cache.get(\"b\")        # -> None",
+  "key": {
+    "solution": "Use `collections.OrderedDict`: get → if key missing return None; else `move_to_end(key)` and return value. put → if key exists `move_to_end`; set value; if `len > capacity` → `popitem(last=False)` evicts the LRU. All O(1). (From scratch: dict + doubly linked list.) Validate capacity >= 1 (ValueError). Edge cases: updating an existing key refreshes recency and doesn't evict; capacity 1; get on missing key doesn't change order. Tests: the docstring scenario; update existing key then insert → correct eviction; capacity 1.",
+    "rubric": [
+      "Chooses a structure giving O(1) get/put (OrderedDict or dict + linked list)",
+      "get marks recency; put evicts the least recently used",
+      "Updating an existing key refreshes recency without eviction",
+      "Validates capacity or handles capacity 1",
+      "Tests covering eviction order and update"
+    ],
+    "hints": [
+      "You need fast lookup by key and a record of usage order. Which single structure gives you both?",
+      "Look at `collections.OrderedDict` in the docs: which two methods move or remove items at the ends?",
+      "Walk through: put a, put b, get a, put c. Which key must go, and which end of your order is it at?"
+    ],
+    "lesson": "Combine a hash map with an ordering (OrderedDict) to get O(1) LRU operations."
+  }
+}

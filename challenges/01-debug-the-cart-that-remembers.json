@@ -1,0 +1,27 @@
+{
+  "id": "01-debug-the-cart-that-remembers",
+  "track": "debug",
+  "title": "The cart that remembers",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 15,
+  "coach": "debugging-coach",
+  "prompt": "Two different customers each add one item, but the second customer's cart shows both items. Find the root cause. A complete answer names the line, explains why it happens, describes the fix, and gives a regression test.",
+  "code": "def add_to_cart(item, cart=[]):\n    \"\"\"Add an item to a customer's cart and return the cart.\"\"\"\n    cart.append(item)\n    return cart\n\nalice = add_to_cart(\"keyboard\")\nbob = add_to_cart(\"mouse\")\nprint(bob)   # expected ['mouse'], got ['keyboard', 'mouse']",
+  "key": {
+    "solution": "The default value `cart=[]` is evaluated once, when the function is defined, so every call that omits `cart` shares the same list object. Alice's call appends to it, then Bob's call appends to the same list. Fix: use `cart=None` and inside `if cart is None: cart = []`. Regression test: call `add_to_cart('a')` then `add_to_cart('b')` and assert the second result is `['b']`.",
+    "rubric": [
+      "Identifies the mutable default argument on line 1 as the cause",
+      "Explains defaults are evaluated once at definition time, so calls share one list",
+      "Proposes the `None` sentinel fix (or equivalent)",
+      "Gives a regression test calling the function twice without a cart",
+      "Explanation is clear and specific"
+    ],
+    "hints": [
+      "Call the function twice in a row without passing `cart`. What is the same object in both calls?",
+      "Look at the default value in the signature. When does Python evaluate a default argument?",
+      "Print `id(alice)` and `id(bob)`. If they match, think about what value `cart` should default to so a new list is made on each call."
+    ],
+    "lesson": "Never use a mutable object as a default argument; use None and create it inside the function."
+  }
+}

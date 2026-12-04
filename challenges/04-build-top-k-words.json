@@ -1,0 +1,28 @@
+{
+  "id": "04-build-top-k-words",
+  "track": "build",
+  "title": "Top-k words",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 20,
+  "coach": "software-engineer-mentor",
+  "prompt": "Implement `top_k_words(text, k)`. Return the k most common words as (word, count) tuples, most common first; ties broken alphabetically. Words are case-insensitive and made of letters and apostrophes only. A complete answer includes code, edge cases you handled, time complexity, and two tests.",
+  "code": "def top_k_words(text: str, k: int) -> list[tuple[str, int]]:\n    \"\"\"\n    >>> top_k_words(\"the cat and the hat\", 2)\n    [('the', 2), ('and', 1)]\n    \"\"\"\n    ...",
+  "key": {
+    "solution": "Lowercase, extract words with `re.findall(r\"[a-z']+\", text.lower())`, count with `collections.Counter`, then `sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:k]`. Edge cases: empty text -> []; k <= 0 -> [] (or ValueError, stated); k larger than distinct words -> all words. Complexity O(n + m log m) for n characters, m distinct words (heapq.nsmallest for O(m log k)). Tests: the docstring example; tie-breaking ('b a' with k=2 -> [('a',1),('b',1)]); empty string.",
+    "rubric": [
+      "Correct counting and case-insensitivity",
+      "Correct tie-break: count descending, then alphabetical",
+      "Handles edge cases: empty text, k<=0, k larger than number of words",
+      "States time complexity",
+      "Provides at least two meaningful tests",
+      "Readable code with clear names"
+    ],
+    "hints": [
+      "Before coding: what should happen with an empty string, and with k bigger than the number of distinct words?",
+      "Is there something in the standard library built for counting things? Look at the `collections` module docs.",
+      "Sorting by two things at once: what key could sort by count descending and then word ascending in a single sort?"
+    ],
+    "lesson": "Pick the right data structure (Counter) and make the ordering rule explicit in the sort key."
+  }
+}

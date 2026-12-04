@@ -1,0 +1,27 @@
+{
+  "id": "13-qa-pagination",
+  "track": "qa",
+  "title": "Pagination",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 15,
+  "coach": "qa-test-engineer",
+  "prompt": "Design test cases for this spec. Group them by technique and give input, expected output and why. List spec questions.",
+  "code": "SPEC: paginate(items: list, page: int, page_size: int) -> list\n\nReturns the items on the given page. Pages are numbered from 1.\npage_size must be between 1 and 100.\nA page past the end returns an empty list.\nInvalid page or page_size raises ValueError.",
+  "key": {
+    "solution": "With items = list(range(1, 26)) (25 items), page_size 10: page 1 -> 1..10; page 2 -> 11..20; page 3 (partial last page) -> 21..25; page 4 -> []. Boundaries: page_size 1 and 100 valid; 0 and 101 raise. page 0 raises (numbered from 1); page -1 raises. Empty items: page 1 -> []. Exact multiple: 20 items, page 2 -> 11..20, page 3 -> []. Invalid types: page '1' or 1.5 -> spec question. Questions: is page 1 of an empty list valid? Should non-int page raise TypeError or ValueError? Is a huge page (10**9) fine?",
+    "rubric": [
+      "Tests first, middle, partial last page and past-the-end",
+      "Tests page_size boundaries 0/1 and 100/101",
+      "Tests page 0 and negative pages",
+      "Tests empty items and an exact-multiple list",
+      "Lists spec questions (types, empty list)"
+    ],
+    "hints": [
+      "What does a list of 25 items look like split into pages of 10? Which page is special?",
+      "The spec has two numeric ranges. Where are their edges?",
+      "Pages 'numbered from 1' is a hint about one particular value. Which one would a careless implementation accept?"
+    ],
+    "lesson": "Off-by-one bugs hide at the first page, the last partial page, and page zero."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "23-qa-rate-limiter",
+  "track": "qa",
+  "title": "Rate limiter",
+  "difficulty": 3,
+  "language": "python",
+  "minutes": 25,
+  "coach": "qa-test-engineer",
+  "prompt": "Design test cases for this spec, including how you'd control time in the tests. Group by technique; give input/sequence, expected result and why. List spec questions.",
+  "code": "SPEC: RateLimiter(limit: int, window_seconds: int, clock=time.monotonic)\n\nallow(user_id) -> bool\n  Returns True and records the request if the user has made fewer than\n  `limit` requests in the last `window_seconds` seconds; otherwise False.\n  Each user is limited independently. Rejected requests are not recorded.",
+  "key": {
+    "solution": "Control time by injecting a fake clock (a callable you advance manually). Cases (limit 3, window 60): 3 rapid calls -> True,True,True; 4th -> False (boundary at limit). After advancing 59.9s -> still False; at exactly 60s -> boundary: is a request at t0 'in the last 60 seconds' at t0+60? (spec question; test whichever is decided). After 60.1s -> True (sliding window frees the oldest). Rejected calls not recorded: 3 allowed, 5 rejected, advance past window → 3 allowed again (if rejected were recorded you'd still be blocked). Independence: user A at limit doesn't affect user B. Sliding vs fixed window: calls at t=0,30,59 then t=61 → True (only t=0 expired). Invalid config: limit 0, negative window → spec question. Many users: memory growth (old entries cleaned?).",
+    "rubric": [
+      "Uses an injected/fake clock for deterministic tests",
+      "Tests the limit boundary (limit-th allowed, next rejected)",
+      "Tests window expiry including the exact-boundary question",
+      "Tests that rejected requests are not recorded",
+      "Tests per-user independence",
+      "Raises spec questions (exact boundary, invalid config, memory)"
+    ],
+    "hints": [
+      "You can't sleep 60 seconds in a unit test. What does the `clock` parameter let you do?",
+      "Where are the boundaries: in the number of requests, and in time?",
+      "The spec says rejected requests aren't recorded. Design a sequence of calls whose result would be different if they were."
+    ],
+    "lesson": "Inject the clock, and test both the count boundary and the time boundary."
+  }
+}

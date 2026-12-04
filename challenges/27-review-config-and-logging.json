@@ -1,0 +1,27 @@
+{
+  "id": "27-review-config-and-logging",
+  "track": "review",
+  "title": "Config and logging",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 15,
+  "coach": "code-review-mentor",
+  "prompt": "Review this change. Severity-labelled comments, most important first, and a verdict.",
+  "code": "# PR #91: \"Add payment provider integration\"\n\n# config.py\nPAYMENT_API_KEY = \"sk_live_51H8xKe2...redacted-for-this-challenge\"\nDEBUG = True\n\n# payments.py\nimport logging, requests\nfrom config import PAYMENT_API_KEY\n\nlog = logging.getLogger(__name__)\n\ndef charge(card_token, amount_cents):\n    log.info(f\"Charging {amount_cents} with token {card_token} key {PAYMENT_API_KEY}\")\n    return requests.post(\"https://api.pay.example/charge\",\n                         json={\"token\": card_token, \"amount\": amount_cents},\n                         headers={\"Authorization\": f\"Bearer {PAYMENT_API_KEY}\"},\n                         timeout=10)",
+  "key": {
+    "solution": "Blocking: a live secret key is committed to source control; it's now in git history and must be rotated, not just deleted. Load it from an environment variable / secrets manager. Blocking: the log line writes the API key and the card token to logs (anyone with log access can charge cards); log an ID and the amount only. Should: `DEBUG = True` in committed config risks leaking stack traces in production; drive from env. Should: no handling of non-2xx responses (`raise_for_status`) or idempotency key for retries (double charges). Should: no tests (mock requests). Praise: timeout is set; amount in integer cents (no float money). Verdict: request changes.",
+    "rubric": [
+      "Flags the committed live secret and says it must be rotated",
+      "Flags secrets/tokens written to logs",
+      "Suggests env vars / secrets manager",
+      "Notes DEBUG=True or missing error handling/idempotency",
+      "Includes praise (timeout, integer cents) and a verdict"
+    ],
+    "hints": [
+      "Is there anything in this diff that should never be in a git repository?",
+      "Read the log line as if you were an attacker with access to the log files.",
+      "Once a secret has been pushed, is deleting it in the next commit enough? What else must happen?"
+    ],
+    "lesson": "Secrets live in environment variables and never in code or logs; a leaked key must be rotated."
+  }
+}

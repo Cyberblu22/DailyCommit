@@ -1,0 +1,29 @@
+{
+  "id": "05-audit-just-read-the-csv",
+  "track": "audit",
+  "title": "\"Just read the CSV\"",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 15,
+  "coach": "ai-code-auditor",
+  "ai_prompt": "write python to read sales.csv and give me total sales per region, make it fast and clean",
+  "prompt": "Someone typed the prompt above into an AI assistant and got this code. Audit it: list the problems (ranked by severity), say which ones came from the prompt and which from the model, flag anything you'd need to verify in the docs, and rewrite the prompt so the next attempt would be better.",
+  "code": "import fastcsv\nfrom collections import defaultdict\n\ndef total_sales_by_region(path=\"sales.csv\"):\n    \"\"\"Reads the CSV in O(1) time and returns totals per region.\"\"\"\n    totals = defaultdict(float)\n    try:\n        for row in fastcsv.read_dicts(path):\n            totals[row[\"region\"]] += float(row[\"amount\"])\n    except Exception:\n        pass\n    return dict(totals)",
+  "key": {
+    "solution": "Model problems: `fastcsv` / `read_dicts` is not a standard package; very likely hallucinated (verify on PyPI; installing an unknown look-alike name risks slopsquatting). The standard library `csv.DictReader` does this. The docstring claims O(1) time; reading a file is O(n). `except Exception: pass` swallows every error: a missing file or bad row returns partial or empty totals silently. Uses float for money (rounding errors; Decimal is safer). Prompt problems: no column names given (the model guessed 'region'/'amount'), no environment (standard library only?), no error behaviour, 'fast and clean' is undefined, no output format. Rewritten prompt: 'Python 3.12, standard library only. Read sales.csv (columns: region, amount; amount is a decimal string like 19.99). Return a dict of region -> Decimal total. If the file is missing raise FileNotFoundError; if a row has a bad amount, skip it and log a warning with the line number. Include two pytest tests.'",
+    "rubric": [
+      "Flags `fastcsv` as a likely hallucinated/unverified package and says how to verify (or names csv.DictReader)",
+      "Flags the swallowed exception (`except Exception: pass`) as hiding failures",
+      "Flags the false O(1) docstring claim",
+      "Separates prompt problems (no columns, no error behaviour, vague 'fast and clean') from model problems",
+      "Provides a rewritten prompt with environment, I/O, error behaviour and tests",
+      "Mentions float vs Decimal for money (bonus-level detail)"
+    ],
+    "hints": [
+      "Read the imports first. Have you ever used this library? How could you check it exists?",
+      "Look at what happens when anything goes wrong inside the loop. What does the caller get back?",
+      "Now read the prompt again: what did the person never tell the model (column names, libraries, what to do on errors)? Those gaps are where the model guessed."
+    ],
+    "lesson": "AI code that looks tidy can import packages that don't exist and hide errors; verify every import and make the prompt state the environment and error behaviour."
+  }
+}

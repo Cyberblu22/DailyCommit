@@ -1,0 +1,29 @@
+{
+  "id": "20-audit-tests-that-can-t-fail",
+  "track": "audit",
+  "title": "Tests that can't fail",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "ai-code-auditor",
+  "ai_prompt": "write unit tests for my discount function so I get 100% coverage",
+  "prompt": "The AI was given the function and the prompt above. Audit its tests: which ones are worthless and why, what's missing, which problems came from the prompt, and rewrite the prompt.",
+  "code": "# The function under test\ndef discount(price, customer_type):\n    if customer_type == \"student\":\n        return round(price * 0.8, 2)\n    if customer_type == \"senior\":\n        return round(price * 0.7, 2)\n    return price\n\n# The AI's tests\nfrom unittest.mock import patch\nimport pricing\n\ndef test_discount_student():\n    expected = round(100 * 0.8, 2)\n    assert pricing.discount(100, \"student\") == expected\n\ndef test_discount_senior():\n    with patch(\"pricing.discount\", return_value=70):\n        assert pricing.discount(100, \"senior\") == 70\n\ndef test_discount_other():\n    assert pricing.discount(100, \"other\") is not None",
+  "key": {
+    "solution": "test_discount_student recomputes the expected value with the same formula as the code, so if 0.8 were wrong in both places it still passes; assert a literal (80.0). test_discount_senior patches the very function under test, so it tests the mock; it can never fail. test_discount_other asserts `is not None`, which passes for any number; assert `== 100`. Missing: price 0, negative price (should it raise?), rounding case (19.99 student -> 15.99), unknown/empty/None customer_type, case ('Student'). Prompt problem: asked for 100% coverage, which these tests nearly achieve while verifying almost nothing. Coverage measures executed lines, not checked behaviour. The prompt didn't give expected behaviour or edge cases. Rewritten prompt: 'Write pytest tests for discount(price, customer_type). Expected: student 20% off, senior 30% off, others full price, results rounded to 2 decimals. Use literal expected values, no mocks of the function under test. Cover: each customer type, price 0, a rounding case (19.99), unknown type, and say what should happen for negative prices. Use parametrize.'",
+    "rubric": [
+      "Identifies the mocked function-under-test test as unable to fail",
+      "Identifies the expected value recomputed with the same formula",
+      "Identifies the weak `is not None` assertion",
+      "Lists missing cases (rounding, zero/negative, unknown/case)",
+      "Explains coverage ≠ correctness as the prompt-caused problem",
+      "Rewrites the prompt with expected behaviour and literal values"
+    ],
+    "hints": [
+      "For each test, imagine the function had a bug. Would the test fail?",
+      "Look closely at what `patch` replaces in the second test. What is actually being tested?",
+      "The prompt asked for coverage. What does coverage measure, and what doesn't it measure?"
+    ],
+    "lesson": "A test that can't fail is decoration; ask the model for behaviour with literal expected values, not for coverage."
+  }
+}

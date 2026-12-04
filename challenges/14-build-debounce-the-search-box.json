@@ -1,0 +1,27 @@
+{
+  "id": "14-build-debounce-the-search-box",
+  "track": "build",
+  "title": "Debounce the search box",
+  "difficulty": 2,
+  "language": "javascript",
+  "minutes": 20,
+  "coach": "software-engineer-mentor",
+  "prompt": "Implement `debounce(fn, waitMs)` in JavaScript. The returned function delays calling `fn` until `waitMs` have passed since the last call, then calls it once with the latest arguments. Explain your approach, edge cases, and how you'd test it (Node's test runner supports mock timers).",
+  "code": "// Usage:\n// const search = debounce((q) => fetchResults(q), 300);\n// input.addEventListener(\"input\", (e) => search(e.target.value));\n\nfunction debounce(fn, waitMs) {\n  // ...\n}",
+  "key": {
+    "solution": "Keep a timer id in a closure. Return `function (...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), waitMs); }`. Each call cancels the pending one; only the last call's arguments are used. Edge cases: preserve `this` (use a regular function + apply, or note arrow semantics); waitMs 0 still defers to the next tick; optional `cancel()` method. Tests with `node:test` mock timers (`t.mock.timers.enable({ apis: ['setTimeout'] })`): three rapid calls then tick(300) -> fn called once with last args; call, tick(299), no call; tick(1) -> called.",
+    "rubric": [
+      "Uses a closure-held timer and clearTimeout on each call",
+      "Calls fn once with the latest arguments after the wait",
+      "Considers `this`/arguments forwarding or a cancel method",
+      "Describes deterministic tests using fake/mock timers",
+      "Clear explanation of behaviour"
+    ],
+    "hints": [
+      "Something has to survive between calls of the returned function. Where can that live?",
+      "When a new call arrives before the wait is over, what should happen to the call that was waiting?",
+      "Look up `clearTimeout` on MDN. Then think about how to test time without actually waiting: search the Node docs for mock timers in node:test."
+    ],
+    "lesson": "Debounce = a closure holding one timer that every call resets."
+  }
+}

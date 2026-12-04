@@ -1,0 +1,27 @@
+{
+  "id": "06-debug-moving-average-misses-the-end",
+  "track": "debug",
+  "title": "Moving average misses the end",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 15,
+  "coach": "debugging-coach",
+  "prompt": "A sensor dashboard shows moving averages, but the most recent window is always missing. Find the root cause, explain it, describe the fix, and give a regression test.",
+  "code": "def moving_average(readings, window):\n    \"\"\"Average of every consecutive `window` readings.\"\"\"\n    averages = []\n    for i in range(len(readings) - window):\n        chunk = readings[i:i + window]\n        averages.append(sum(chunk) / window)\n    return averages\n\nprint(moving_average([1, 2, 3, 4], 2))\n# expected [1.5, 2.5, 3.5], got [1.5, 2.5]",
+  "key": {
+    "solution": "Off-by-one in the loop bound. There are `len(readings) - window + 1` windows; `range(len(readings) - window)` stops one early, dropping the last window. Fix: `range(len(readings) - window + 1)`. Also consider window > len (returns [] correctly after the fix) and window <= 0 (should raise ValueError). Regression test: `moving_average([1,2,3,4], 2) == [1.5, 2.5, 3.5]` and `moving_average([5], 1) == [5.0]`.",
+    "rubric": [
+      "Identifies the loop bound on the `range(...)` line",
+      "Explains there are len - window + 1 windows",
+      "Proposes the +1 fix",
+      "Gives a regression test including the last window",
+      "Mentions an edge case (window larger than len, or window <= 0)"
+    ],
+    "hints": [
+      "Trace the example by hand: which values of `i` does the loop produce?",
+      "How many windows of size 2 fit in a list of 4 items? Compare that with how many times the loop runs.",
+      "Try the tiniest case: readings `[5]`, window `1`. How many averages should there be, and how many iterations does `range` give you?"
+    ],
+    "lesson": "Count the iterations you need on a tiny example before trusting a loop bound."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "12-review-delete-a-saved-location",
+  "track": "review",
+  "title": "Delete a saved location",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "code-review-mentor",
+  "prompt": "Review this FastAPI change. Severity-labelled comments, most important first, and a verdict.",
+  "code": "# PR #63: \"Users can delete saved locations\"\n\n@router.delete(\"/locations/{location_id}\")\ndef delete_location(location_id: int, user: User = Depends(current_user)):\n    location = db.query(Location).get(location_id)\n    db.delete(location)\n    db.commit()\n    return {\"deleted\": True}",
+  "key": {
+    "solution": "Blocking: no ownership check. Any logged-in user can delete anyone's location by changing the id (IDOR / broken access control, OWASP #1). Check `location.user_id == user.id`, else 404/403. Blocking: if the id doesn't exist, `get` returns None and `db.delete(None)` raises → 500; return 404. Should: returns `{deleted: True}` with 200; 204 No Content is conventional. Should: no tests (own location, someone else's, missing id). Nit: `query.get` is legacy in SQLAlchemy 2.x; `db.get(Location, id)`. Praise: uses dependency injection for the current user. Verdict: request changes.",
+    "rubric": [
+      "Flags missing ownership/authorization check as blocking (IDOR)",
+      "Flags the missing-id case (None) leading to a 500",
+      "Suggests tests including deleting another user's location",
+      "Uses severity labels and verdict",
+      "Mentions a correct status code convention or legacy API (nit level)"
+    ],
+    "hints": [
+      "The user is logged in. Which user's locations can they delete?",
+      "Try the request with `location_id` of a location that belongs to someone else. What line should stop it?",
+      "And what if the id doesn't exist at all? Follow the `None` through the next two lines."
+    ],
+    "lesson": "Authentication says who you are; authorization must check what you're allowed to touch, on every request."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "19-build-parse-a-log-line",
+  "track": "build",
+  "title": "Parse a log line",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 20,
+  "coach": "software-engineer-mentor",
+  "prompt": "Implement `parse_log_line(line)` returning a `LogEntry` dataclass, or raising `ValueError` for malformed lines. Include the edge cases you considered, and two or three tests.",
+  "code": "# Format: 2026-12-04T09:15:02Z WARN [auth] Login failed for user=ana ip=10.0.0.7\n# level is one of DEBUG, INFO, WARN, ERROR. Message is everything after \"] \".\n\nfrom dataclasses import dataclass\nfrom datetime import datetime\n\n@dataclass(frozen=True)\nclass LogEntry:\n    timestamp: datetime\n    level: str\n    component: str\n    message: str\n\ndef parse_log_line(line: str) -> LogEntry:\n    ...",
+  "key": {
+    "solution": "Use a regex anchored at both ends: `^(\\S+) (DEBUG|INFO|WARN|ERROR) \\[([^\\]]+)\\] (.*)$`; on no match raise ValueError with the line. Parse timestamp with `datetime.fromisoformat(ts.replace('Z', '+00:00'))` (3.11+ accepts Z directly) so it's timezone-aware; wrap in try/except ValueError and re-raise with context. Strip trailing newline. Edge cases: unknown level, missing brackets, empty message (allowed?), extra spaces, message containing ']'. Tests: the example line; unknown level raises; bad timestamp raises; message with ']' inside preserved.",
+    "rubric": [
+      "Correctly extracts all four fields",
+      "Raises ValueError for malformed lines (with a helpful message)",
+      "Produces a timezone-aware datetime or explains the Z handling",
+      "Handles edge cases (trailing newline, ']' in message, unknown level)",
+      "Includes tests for valid and invalid lines"
+    ],
+    "hints": [
+      "What separates each field? Which field is allowed to contain spaces?",
+      "A regular expression with groups can capture all four parts at once. Which part needs the most care: the brackets or the message?",
+      "Look at `datetime.fromisoformat` in the docs. What does it do with the trailing 'Z' in your Python version?"
+    ],
+    "lesson": "Parse with an anchored pattern, validate every field, and fail loudly with context."
+  }
+}

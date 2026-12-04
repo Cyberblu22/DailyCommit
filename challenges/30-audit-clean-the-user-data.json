@@ -1,0 +1,29 @@
+{
+  "id": "30-audit-clean-the-user-data",
+  "track": "audit",
+  "title": "Clean the user data",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "ai-code-auditor",
+  "ai_prompt": "clean up the users dataframe: remove nulls and duplicate emails, make it production ready",
+  "prompt": "Audit the AI's pandas code against the prompt. Rank problems, mark prompt-caused vs model-caused, flag APIs you'd verify in the docs, and rewrite the prompt.",
+  "code": "import pandas as pd\n\nclass UserDataCleaningPipeline:\n    \"\"\"Production-ready, extensible data cleaning pipeline.\"\"\"\n\n    def __init__(self, df: pd.DataFrame, config: dict | None = None):\n        self.df = df\n        self.config = config or {}\n        self.steps = []\n\n    def run(self) -> pd.DataFrame:\n        self.df = self.df.drop_nulls()\n        self.df = self.df.drop_duplicates()\n        return self.df",
+  "key": {
+    "solution": "Model problems: `DataFrame.drop_nulls()` is a Polars method; pandas uses `dropna()`, so this raises AttributeError (verify in pandas API reference). `drop_duplicates()` without `subset=['email']` only removes rows identical in every column, so duplicate emails with different names survive; emails also need normalising (strip/lower) first. `dropna()` with no subset drops a row if any column is null (e.g., optional phone), deleting valid users; the prompt likely meant null emails. Over-engineering / invented requirements: a 'pipeline' class with unused `config` and `steps` for two operations; 'production-ready' docstring. Mutates and stores self.df. No logging of how many rows were removed, no tests. Prompt problems: 'nulls' in which columns? which duplicate to keep? normalise case? 'production ready' undefined, which invited the class boilerplate. Rewritten prompt: 'pandas 2.x. Write a function clean_users(df) -> DataFrame that: drops rows where email is null or blank; normalises email with strip().lower(); removes duplicate emails keeping the most recent signup_date; leaves other null columns alone; returns a new DataFrame and the number of rows removed. No classes. Include 3 pytest tests.'",
+    "rubric": [
+      "Flags drop_nulls as a non-pandas (hallucinated/Polars) API and says how to verify",
+      "Flags drop_duplicates without subset=['email'] (and missing normalisation)",
+      "Flags dropna-all-columns removing valid users (ambiguity of 'nulls')",
+      "Flags the over-engineered class / unused config as invented requirements",
+      "Blames 'production ready' and vague 'nulls' on the prompt",
+      "Rewrites the prompt precisely with tests"
+    ],
+    "hints": [
+      "Check each DataFrame method against the pandas API reference. Does every one exist in pandas specifically?",
+      "What does `drop_duplicates()` consider a duplicate when you don't tell it which columns to look at?",
+      "What did 'production ready' cause the model to add? Is any of it used?"
+    ],
+    "lesson": "Check APIs against the right library's docs, and replace vague words like 'production ready' with concrete behaviour."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "07-review-invoice-totals",
+  "track": "review",
+  "title": "Invoice totals",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "code-review-mentor",
+  "prompt": "Review this pull request. Write severity-labelled comments, most important first, and a verdict.",
+  "code": "# PR #57: \"Compute invoice totals with tax\"\n\nTAX_RATE = 0.07\n\ndef invoice_total(lines):\n    \"\"\"lines: list of dicts with 'price' (str, e.g. '19.99') and 'qty' (int).\"\"\"\n    total = 0.0\n    for l in lines:\n        try:\n            total += float(l[\"price\"]) * l[\"qty\"]\n        except:\n            continue\n    total = total + total * TAX_RATE\n    return round(total, 2)",
+  "key": {
+    "solution": "Blocking: bare `except: continue` silently drops any line that fails (missing price, bad string), so customers are billed for fewer items with no error; it also catches KeyboardInterrupt. Catch specific errors and raise or report them. Blocking/should: float arithmetic for money causes rounding errors (0.1+0.2); use `decimal.Decimal` with explicit rounding (ROUND_HALF_UP) per business rule. Should: no validation that qty is a non-negative int; negative qty gives credits. Should: no tests (empty invoice, bad line, rounding case). Nit: variable `l` is easy to confuse with 1; name it `line`. Nit: TAX_RATE hardcoded; may vary by region; inject or config. Praise: clear docstring describing input shape. Verdict: request changes.",
+    "rubric": [
+      "Flags the bare except that silently drops invoice lines as blocking",
+      "Flags float for money and suggests Decimal",
+      "Notes missing validation (negative or non-int qty)",
+      "Notes missing tests or names test cases",
+      "Uses severity labels and a verdict",
+      "Includes at least one nit or praise appropriately labelled"
+    ],
+    "hints": [
+      "What does the customer get billed if one line has a typo in its price?",
+      "Look at the `except` line. Which exceptions does a bare `except` catch, and what happens to that line's money?",
+      "Try `0.1 + 0.2` in a Python shell. Then ask what the standard library offers for money (look at the `decimal` module docs)."
+    ],
+    "lesson": "Money needs Decimal and loud failures; a silent `except: continue` turns bugs into wrong bills."
+  }
+}

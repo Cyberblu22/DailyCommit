@@ -1,0 +1,27 @@
+{
+  "id": "16-debug-the-total-is-a-promise",
+  "track": "debug",
+  "title": "The total is a Promise",
+  "difficulty": 2,
+  "language": "javascript",
+  "minutes": 20,
+  "coach": "debugging-coach",
+  "prompt": "A checkout page shows `[object Promise]0` instead of the cart total. Find the root cause, explain it, describe the fix (and a faster variant), and say how you'd test it.",
+  "code": "async function getPrice(id) {\n  const res = await fetch(`/api/price/${id}`);\n  const data = await res.json();\n  return data.price;\n}\n\nasync function cartTotal(ids) {\n  let total = 0;\n  ids.forEach(async (id) => {\n    total += getPrice(id);\n  });\n  return total;\n}",
+  "key": {
+    "solution": "Two related bugs. `getPrice(id)` is not awaited, so `total += <Promise>` does string concatenation ('0[object Promise]...'). And `forEach` with an async callback doesn't wait: forEach ignores the returned promises, so `cartTotal` returns before any price arrives. Fix: `for (const id of ids) total += await getPrice(id);` or in parallel `const prices = await Promise.all(ids.map(getPrice)); return prices.reduce((a, b) => a + b, 0);`. Also handle `res.ok` false. Test: stub fetch/getPrice to resolve known values and assert `await cartTotal([1,2]) === 30`.",
+    "rubric": [
+      "Identifies the missing await on getPrice",
+      "Explains forEach does not await async callbacks",
+      "Proposes for...of with await or Promise.all",
+      "Mentions error handling (res.ok) or parallel vs sequential trade-off",
+      "Describes a test with stubbed fetch"
+    ],
+    "hints": [
+      "What does an `async` function return when you call it without `await`?",
+      "What does `0 + somePromise` produce in JavaScript?",
+      "Look up `Array.prototype.forEach` on MDN: does it wait for promises returned by the callback? What alternatives wait?"
+    ],
+    "lesson": "forEach doesn't await; use for...of or Promise.all, and never add a Promise to a number."
+  }
+}

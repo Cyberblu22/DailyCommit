@@ -1,0 +1,27 @@
+{
+  "id": "11-debug-every-button-says-4",
+  "track": "debug",
+  "title": "Every button says 4",
+  "difficulty": 2,
+  "language": "python",
+  "minutes": 20,
+  "coach": "debugging-coach",
+  "prompt": "A small GUI creates five buttons whose handlers should print their own number, but every handler prints 4. Find the root cause, explain it, describe a fix, and give a test.",
+  "code": "def make_handlers(n):\n    handlers = []\n    for i in range(n):\n        handlers.append(lambda: print(f\"button {i} clicked\"))\n    return handlers\n\nfor h in make_handlers(5):\n    h()\n# expected button 0 ... button 4, got \"button 4 clicked\" five times",
+  "key": {
+    "solution": "Late-binding closures: each lambda captures the variable `i`, not its value at creation time; `i` is looked up when the lambda runs, after the loop has finished with i == 4. Fix: bind the value at creation, e.g. `lambda i=i: print(...)`, or `functools.partial(print_click, i)`, or a factory function `def make(i): return lambda: ...`. Test: have handlers return the number instead of printing and assert `[h() for h in make_handlers(3)] == [0, 1, 2]`.",
+    "rubric": [
+      "Identifies the lambda capturing the loop variable",
+      "Explains late binding: the name is looked up when the lambda runs",
+      "Proposes a correct fix (default arg, partial, or factory)",
+      "Gives a test that checks each handler's own value",
+      "Clear explanation"
+    ],
+    "hints": [
+      "When does the body of a lambda actually run: when it's created or when it's called?",
+      "At the moment the handlers are called, what is the value of `i`?",
+      "Look at how to give a function its own copy of a value at creation time: default arguments, or `functools.partial` in the docs."
+    ],
+    "lesson": "Closures capture variables, not values; bind the value explicitly when creating callbacks in a loop."
+  }
+}

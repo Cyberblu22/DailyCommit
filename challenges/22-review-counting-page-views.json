@@ -1,0 +1,27 @@
+{
+  "id": "22-review-counting-page-views",
+  "track": "review",
+  "title": "Counting page views",
+  "difficulty": 3,
+  "language": "python",
+  "minutes": 25,
+  "coach": "code-review-mentor",
+  "prompt": "Review this change. The service handles many requests concurrently with a thread pool. Severity-labelled comments, most important first, and a verdict.",
+  "code": "# PR #88: \"Track page views in memory, flush every minute\"\n\nfrom concurrent.futures import ThreadPoolExecutor\n\nview_counts = {}\n\ndef record_view(page: str) -> None:\n    if page not in view_counts:\n        view_counts[page] = 0\n    view_counts[page] += 1\n\ndef flush(db) -> None:\n    for page, count in view_counts.items():\n        db.execute(\"UPDATE pages SET views = views + ? WHERE slug = ?\", (count, page))\n    view_counts.clear()",
+  "key": {
+    "solution": "Blocking: race conditions. `view_counts[page] += 1` is a read-modify-write that isn't atomic across threads, so concurrent increments can be lost, and the check-then-set on first view can race too. Protect with a `threading.Lock` (or use per-thread counters / a database increment). Blocking: `flush` iterates the dict while other threads may insert keys → `RuntimeError: dictionary changed size during iteration`; and views recorded between the loop and `clear()` are lost. Swap the dict under the lock (`counts, view_counts = view_counts, {}`) then write. Should: in-memory counts vanish on crash/restart and are per-process (multiple workers = multiple dicts). Should: no commit, no tests (concurrency test with many threads). Nit: `collections.Counter`/`defaultdict(int)` simplifies. Praise: parameterised SQL. Verdict: request changes.",
+    "rubric": [
+      "Identifies lost updates from non-atomic += across threads",
+      "Identifies iterating the dict while it's modified, and losing views between loop and clear()",
+      "Proposes a lock or swap-under-lock design",
+      "Notes in-memory/per-process durability limits",
+      "Uses severity labels and a verdict"
+    ],
+    "hints": [
+      "Imagine two threads run `view_counts[page] += 1` at the same moment. Break that line into its separate steps.",
+      "Now imagine a view is recorded while `flush` is looping. What happens to the dict, and to that view?",
+      "Look at `threading.Lock` in the docs. What's the smallest piece of code that must be protected, and how could flush take the counts without holding the lock during database writes?"
+    ],
+    "lesson": "Shared mutable state across threads needs a lock or a design that avoids sharing; check-then-act and read-modify-write are races."
+  }
+}

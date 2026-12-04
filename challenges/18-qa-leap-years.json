@@ -1,0 +1,27 @@
+{
+  "id": "18-qa-leap-years",
+  "track": "qa",
+  "title": "Leap years",
+  "difficulty": 1,
+  "language": "python",
+  "minutes": 15,
+  "coach": "qa-test-engineer",
+  "prompt": "Write the test cases that would prove this implementation correct or catch its bug. Give input, expected result and why, then say whether the implementation passes.",
+  "code": "SPEC (Gregorian calendar): a year is a leap year if it is divisible by 4,\nexcept years divisible by 100, unless they are also divisible by 400.\n\ndef is_leap(year: int) -> bool:\n    return year % 4 == 0 and year % 100 != 0",
+  "key": {
+    "solution": "Partitions: not divisible by 4 (2023 -> False); divisible by 4 not 100 (2024 -> True); divisible by 100 not 400 (1900 -> False); divisible by 400 (2000 -> True). The implementation misses the 400 rule: is_leap(2000) returns False, so the test for 2000 catches the bug. Fix: `year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)` (or `calendar.isleap`). Extra: 2100 -> False, 1600 -> True, year 0 / negative years and non-int input -> spec questions. Property: compare with `calendar.isleap` for a range of years.",
+    "rubric": [
+      "One case per rule partition (4, 100, 400, none)",
+      "Includes a year divisible by 400 (e.g., 2000) and states the implementation fails it",
+      "Explains the missing rule",
+      "Mentions an oracle/property check (calendar.isleap) or extra boundary years",
+      "Raises spec questions about year 0/negatives/types"
+    ],
+    "hints": [
+      "The spec has three rules. How many groups of years does that create?",
+      "Pick one year from each group and evaluate the implementation by hand.",
+      "Try a year that is divisible by 400. What should happen, and what does the code return?"
+    ],
+    "lesson": "One test per rule (and per exception to the rule) catches the forgotten branch."
+  }
+}
