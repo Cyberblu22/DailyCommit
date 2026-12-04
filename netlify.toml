@@ -1,0 +1,25 @@
+# Netlify builds the DailyCommit app in web/ with no extra settings.
+# The only thing to add in Netlify is the ANTHROPIC_API_KEY environment variable (APP_PASSWORD recommended).
+
+[build]
+  base = "web"                        # run the build inside web/ (the rest of the repo is still readable)
+  command = "node scripts/build.mjs"  # reads ../.claude, ../knowledge, ../docs, ../challenges; writes dist/ + server data
+  publish = "dist"                    # relative to base: web/dist
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"     # relative to base: web/netlify/functions
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

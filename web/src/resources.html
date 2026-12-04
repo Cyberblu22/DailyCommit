@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources: DailyCommit</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .res { max-width: 860px; }
+  .res section { margin: 0 0 26px; }
+  .res ul { padding-left: 20px; margin: 0; }
+  .res li { margin: 6px 0; }
+  .res li span { color: var(--soft); }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="./#/today">DailyCommit</a>
+  <nav class="tabs" aria-label="Sections"><a href="./#/today">Today</a><a href="./#/team">Team</a><a href="./#/bonus">Bonus</a><a href="./#/progress">Progress</a><a href="resources.html" aria-current="page">Resources</a></nav>
+</div></header>
+<main class="res">
+  <h1>Resources</h1>
+  <p class="lede">Every link this project relies on: how it was built, the official documentation behind each coach's knowledge, and the research behind the daily-practice design.</p>
+
+  <section><h2>This project</h2><ul>
+    <li><a href="https://github.com/Cyberblu22/DailyCommit">DailyCommit on GitHub</a> <span>: agents in .claude/agents, skills in .claude/skills, knowledge folders, research in docs/, challenges, and this web app</span></li>
+    <li><a href="https://claude.ai/artifact/NTCut33EUofio3qY7ZNCXQ">Step-by-step guide: Build a team of synthetic employees with Claude Code</a> <span>: the guide this app follows</span></li>
+    <li><a href="https://github.com/fenago/Experts21">Experts21 reference repository</a> and <a href="https://experts21.netlify.app/">live app</a></li>
+    <li><a href="https://claude.ai/artifact/K55JqCeSxXULMmzki6yv73">Second guide: an agent team that builds an app</a></li>
+  </ul></section>
+
+  <section><h2>Claude and agents</h2><ul>
+    <li><a href="https://code.claude.com/docs/en/sub-agents">Claude Code: subagents</a></li>
+    <li><a href="https://code.claude.com/docs/en/skills">Claude Code: skills</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Claude API: streaming messages</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort">Claude API: effort</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Claude API: prompt caching</a></li>
+  </ul></section>
+
+  <section><h2>Netlify</h2><ul>
+    <li><a href="https://docs.netlify.com/build/functions/api/">Netlify Functions API (streaming and limits)</a></li>
+    <li><a href="https://docs.netlify.com/build/configure-builds/file-based-configuration/">netlify.toml file-based configuration</a></li>
+    <li><a href="https://docs.netlify.com/build/environment-variables/overview/">Netlify environment variables</a></li>
+  </ul></section>
+
+  <section><h2>Debugging (Dex)</h2><ul>
+    <li><a href="https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/">Julia Evans: A debugging manifesto</a></li>
+    <li><a href="https://docs.python.org/3/library/pdb.html">Python pdb</a> · <a href="https://docs.python.org/3/howto/logging.html">Python logging HOWTO</a></li>
+    <li><a href="https://git-scm.com/docs/git-bisect">git bisect</a> · <a href="https://doc.rust-lang.org/std/macro.dbg.html">Rust dbg!</a></li>
+  </ul></section>
+
+  <section><h2>Code review (Priya)</h2><ul>
+    <li><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html">Google: What to look for in a code review</a></li>
+    <li><a href="https://google.github.io/eng-practices/review/reviewer/standard.html">Google: The standard of code review</a></li>
+    <li><a href="https://google.github.io/eng-practices/review/reviewer/comments.html">Google: How to write code review comments</a></li>
+    <li><a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Google: Small CLs</a></li>
+  </ul></section>
+
+  <section><h2>Testing and QA (Quinn)</h2><ul>
+    <li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">The Practical Test Pyramid</a></li>
+    <li><a href="https://docs.pytest.org/en/stable/how-to/parametrize.html">pytest: parametrize</a> · <a href="https://docs.pytest.org/en/stable/how-to/fixtures.html">pytest: fixtures</a></li>
+    <li><a href="https://hypothesis.readthedocs.io/en/latest/">Hypothesis (property-based testing)</a></li>
+    <li><a href="https://doc.rust-lang.org/book/ch11-01-writing-tests.html">The Rust Book: writing tests</a> · <a href="https://nodejs.org/api/test.html">Node.js test runner</a></li>
+  </ul></section>
+
+  <section><h2>Building and design (Marcus, Iris)</h2><ul>
+    <li><a href="https://peps.python.org/pep-0008/">PEP 8</a> · <a href="https://docs.python.org/3/library/collections.html">Python collections</a></li>
+    <li><a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">Rust ownership</a> · <a href="https://doc.rust-lang.org/book/ch09-00-error-handling.html">Rust error handling</a></li>
+    <li><a href="https://martinfowler.com/bliki/CodeSmell.html">Code smells (Fowler)</a> · <a href="https://refactoring.guru/refactoring/smells">Refactoring.Guru smells</a></li>
+    <li><a href="https://github.com/donnemartin/system-design-primer">System Design Primer</a> · <a href="https://12factor.net/">The Twelve-Factor App</a></li>
+  </ul></section>
+
+  <section><h2>Security (Vera)</h2><ul>
+    <li><a href="https://owasp.org/Top10/">OWASP Top 10</a></li>
+    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP SQL injection prevention</a></li>
+    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">OWASP input validation</a></li>
+  </ul></section>
+
+  <section><h2>Reading AI-generated code (Echo)</h2><ul>
+    <li><a href="https://arxiv.org/abs/2406.10279">Package hallucinations by code-generating LLMs (USENIX Security 2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2310.02059">Security weaknesses of Copilot-generated code in GitHub projects</a></li>
+    <li><a href="https://www.theregister.com/2025/04/12/ai_code_suggestions_sabotage_supply_chain/">The Register: hallucinated packages and slopsquatting</a></li>
+  </ul></section>
+
+  <section><h2>Why a daily challenge works</h2><ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10229024">Testing improves performance as well as assesses learning (review)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10409703">The power of testing as a learning tool</a></li>
+    <li><a href="https://link.springer.com/article/10.1007/s10648-023-09808-3">Testing as a desirable difficulty</a></li>
+    <li><a href="https://arxiv.org/abs/2404.02213">Multiple levels of LLM-generated programming hints</a></li>
+    <li><a href="https://www.chess.com/puzzles/daily">chess.com Daily Puzzle</a> <span>: the inspiration</span></li>
+  </ul></section>
+</main>
+</body>
+</html>

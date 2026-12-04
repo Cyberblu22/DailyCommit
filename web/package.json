@@ -1,0 +1,13 @@
+{
+  "name": "dailycommit-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DailyCommit: a daily software-engineering workout coached by a team of Claude agents. Zero dependencies.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/dev.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
