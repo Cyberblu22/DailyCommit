@@ -62,14 +62,54 @@ function challengeForDate(d) {
 }
 
 // ---------------------------------------------------------------- API (NDJSON streaming)
-function password() { try { return localStorage.getItem("dailycommit.pw") || ""; } catch { return ""; } }
-async function askPassword() {
-  const pw = prompt("This DailyCommit app is password-protected. Enter the password:");
-  if (pw == null) return false;
-  try { localStorage.setItem("dailycommit.pw", pw); } catch { /* ignore */ }
-  return true;
+function password() { try { return localStorage.getItem("dailycommit.pw") || pwMemory; } catch { return pwMemory; } }
+// In-page password box (a masked input, unlike window.prompt). Resolves true when the
+// learner submits a password, false when they cancel. Shared by concurrent calls
+// (the Team Room fires several requests at once), so the box only opens once.
+let pwPending = null;
+function askPassword(wrong = false) {
+  if (pwPending) return pwPending;
+  const dlg = document.getElementById("pw-dlg");
+  const input = document.getElementById("pw-input");
+  const note = document.getElementById("pw-note");
+  if (!dlg || typeof dlg.showModal !== "function") return Promise.resolve(false);
+  try { localStorage.removeItem("dailycommit.pw"); } catch { /* ignore */ }
+  pwMemory = "";
+  note.textContent = wrong
+    ? "That password didn't match. Check it and try again."
+    : "The coaches are password-protected so nobody else spends the API credit. You only need to do this once per browser.";
+  note.classList.toggle("pw-note-error", wrong);
+  input.value = "";
+  pwPending = new Promise((resolve) => {
+    const form = document.getElementById("pw-form");
+    const cancel = document.getElementById("pw-cancel");
+    const finish = (ok) => {
+      form.removeEventListener("submit", onSubmit);
+      cancel.removeEventListener("click", onCancel);
+      dlg.removeEventListener("cancel", onCancel);
+      if (dlg.open) dlg.close();
+      pwPending = null;
+      resolve(ok);
+    };
+    const onSubmit = (e) => {
+      e.preventDefault();
+      const pw = input.value;
+      if (!pw) return;
+      try { localStorage.setItem("dailycommit.pw", pw); } catch { /* ignore */ }
+      pwMemory = pw;
+      finish(true);
+    };
+    const onCancel = (e) => { e?.preventDefault?.(); finish(false); };
+    form.addEventListener("submit", onSubmit);
+    cancel.addEventListener("click", onCancel);
+    dlg.addEventListener("cancel", onCancel);
+    dlg.showModal();
+    input.focus();
+  });
+  return pwPending;
 }
-async function api(path, body, { onText, onStart } = {}, retried = false) {
+let pwMemory = "";
+async function api(path, body, { onText, onStart } = {}, tries = 0) {
   let res;
   try {
     res = await fetch(`/api/${path}`, {
@@ -80,10 +120,13 @@ async function api(path, body, { onText, onStart } = {}, retried = false) {
   } catch {
     throw new Error("Couldn't reach the server. Check your connection and try again.");
   }
-  if (res.status === 401 && !retried) {
+  if (res.status === 401) {
     const data = await res.json().catch(() => ({}));
-    if (data.code === "password_required" && (await askPassword())) return api(path, body, { onText, onStart }, true);
-    throw new Error("Password required. Reload the page to try again.");
+    if (data.code === "password_required") {
+      // First 401 with a saved password means it's wrong; with none, it was never entered.
+      if (tries < 3 && (await askPassword(tries > 0 || !!password()))) return api(path, body, { onText, onStart }, tries + 1);
+      throw new Error("Password required. Send your question again to enter it.");
+    }
   }
   const type = res.headers.get("content-type") || "";
   if (!type.includes("ndjson")) {

@@ -44,6 +44,20 @@
   <div class="dlg-body" id="dlg-body"></div>
   <div class="dlg-foot" id="dlg-foot"></div>
 </dialog>
+<dialog id="pw-dlg" class="pw-dlg" aria-labelledby="pw-title">
+  <form method="dialog" id="pw-form">
+    <div class="dlg-body">
+      <h2 id="pw-title" class="pw-title">Enter the app password</h2>
+      <p class="muted" id="pw-note">The coaches are password-protected so nobody else spends the API credit. You only need to do this once per browser.</p>
+      <label class="field" for="pw-input">Password</label>
+      <input type="password" id="pw-input" autocomplete="current-password" required>
+    </div>
+    <div class="dlg-foot pw-foot">
+      <button class="btn quiet" type="button" id="pw-cancel">Cancel</button>
+      <button class="btn primary" type="submit" value="ok">Unlock coaches</button>
+    </div>
+  </form>
+</dialog>
 <script src="app.js" type="module"></script>
 </body>
 </html>
